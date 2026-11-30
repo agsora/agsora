@@ -157,6 +157,7 @@ export const body: Block[] = [
   },
   { type: "p", text: "Cara merumuskan lingkup untuk vendor dibahas di [brief proyek dan RFP software](/blog/brief-proyek-dan-rfp-software-meminta-penawaran-yang-bisa-dibandingkan)." },
   { type: "p", text: "Bila masih ragu apakah idenya bisa jalan, mulai dari [proof of concept dan pilot berbayar](/blog/proof-of-concept-dan-pilot-berbayar-sebelum-kontrak-penuh-software-dan-ai)." },
+  { type: "p", text: "Prototipe yang dibuat dengan asisten AI tetap perlu [diperiksa sebelum dipakai pelanggan](/blog/dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa)." },
   {
     type: "cta",
     title: "Punya ide aplikasi, tapi bingung harus mulai dari mana?",

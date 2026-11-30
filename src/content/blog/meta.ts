@@ -6,6 +6,96 @@ import type { PostMeta } from "@/config/blog";
  */
 export const meta: PostMeta[] = [
   {
+    slug: "eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran",
+    title: "EUDR untuk Eksportir Indonesia: Geolokasi, Uji Tuntas, dan Ketertelusuran",
+    excerpt: "Persiapan EUDR bagi eksportir: tanggal berlaku, tujuh komoditas, geolokasi kebun, model data lot, neraca massa, penilaian risiko, paket data pembeli, kontrak, dan rencana 30 hari.",
+    category: "ERP & Operasional",
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    tags: ["inventori","data","industri"],
+    seoTitles: { id: "EUDR untuk Eksportir Indonesia", en: "EUDR Guide for Indonesian Exporters", zh: "印尼出口商 EUDR 应对指南" },
+    titleTranslations: {
+      en: "EUDR for Indonesian Exporters: Geolocation, Due Diligence, Traceability",
+      zh: "印尼出口商应对 EUDR：地理定位、尽职调查与追溯",
+    },
+    excerptTranslations: {
+      en: "EUDR preparation for exporters: application dates, seven commodities, plot geolocation, lot data model, mass balance, risk assessment, buyer data packages, contracts, and a 30-day plan.",
+      zh: "出口商 EUDR 准备指南：适用日期、七类商品、地块定位、批次数据模型、物料平衡、风险评估、买家数据包、合同与 30 天计划。",
+    },
+  },
+  {
+    slug: "end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis",
+    title: "End of Life PHP 8.2: Rencana Upgrade Aplikasi Bisnis ke Versi Didukung",
+    excerpt: "PHP 8.2 berakhir 31 Desember 2026. Jadwal PHP dan Node.js, inventaris aplikasi, prioritas risiko, pilihan versi, tes, upgrade bertahap, rilis, pengembalian, serta CMS dan plugin.",
+    category: "Teknologi",
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    tags: ["infrastruktur","keamanan","custom-software"],
+    seoTitles: { id: "End of Life PHP 8.2: Rencana Upgrade", en: "PHP 8.2 End of Life Upgrade Plan", zh: "PHP 8.2 停止支持升级指南" },
+    titleTranslations: {
+      en: "PHP 8.2 End of Life: Upgrade Planning for Business Applications",
+      zh: "PHP 8.2 停止支持：业务应用升级规划",
+    },
+    excerptTranslations: {
+      en: "PHP 8.2 support ends 31 December 2026. PHP and Node.js dates, inventory, risk priority, target versions, tests, staged upgrades, release, rollback, and CMS plugins.",
+      zh: "PHP 8.2 将于 2026 年 12 月 31 日停止支持。涵盖 PHP 与 Node.js 时间表、应用清单、风险优先级、版本选择、测试、分阶段升级、发布回滚与插件。",
+    },
+  },
+  {
+    slug: "tutup-tahun-di-erp-stok-opname-penyesuaian-dan-saldo-awal-tahun-buku-baru",
+    title: "Tutup Tahun di ERP: Stok Opname, Penyesuaian, dan Saldo Awal 2027",
+    excerpt: "Panduan tutup tahun di ERP: kalender mundur, transaksi terbuka, rekonsiliasi, hitung fisik, pisah batas, aset tetap, pengaturan tahun baru, penguncian periode, saldo awal, dan paket audit.",
+    category: "ERP & Operasional",
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    tags: ["keuangan","erp","inventori"],
+    seoTitles: { id: "Tutup Tahun di ERP: Panduan 2027", en: "ERP Year-End Close Checklist 2027", zh: "ERP 年终结账清单与指南" },
+    titleTranslations: {
+      en: "Year-End Close in ERP: Counts, Adjustments, and 2027 Opening Balances",
+      zh: "ERP 年终结账：盘点、调整与 2027 年期初余额",
+    },
+    excerptTranslations: {
+      en: "A guide to ERP year-end close: backward calendar, open transactions, reconciliation, counts, cut-off, fixed assets, new year setup, period locks, opening balances, and audit package.",
+      zh: "ERP 年结指南：倒排日历、未结业务、对账、盘点与截止、固定资产、新年度设置、锁账、期初余额与审计资料包。",
+    },
+  },
+  {
+    slug: "dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa",
+    title: "Dari Prototipe Vibe Coding ke Aplikasi Produksi: Daftar Periksa",
+    excerpt: "Cara mengubah aplikasi buatan AI menjadi layak pakai: kepemilikan kode, rahasia, otorisasi, data dan cadangan, dependensi, tes, pembayaran, pemantauan, biaya, dan keputusan tulis ulang.",
+    category: "Teknologi",
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    tags: ["ai","custom-software","keamanan"],
+    seoTitles: { id: "Prototipe Vibe Coding ke Produksi", en: "Vibe Coding to Production Checklist", zh: "AI 原型上线生产检查清单" },
+    titleTranslations: {
+      en: "From Vibe-Coded Prototype to Production App: A Practical Checklist",
+      zh: "从氛围编程原型到生产应用：实用检查清单",
+    },
+    excerptTranslations: {
+      en: "How to make an AI-built app dependable: code ownership, secrets, authorisation, data and backups, dependencies, tests, payments, monitoring, cost limits, and when to rewrite.",
+      zh: "如何让 AI 生成的应用可靠上线：代码所有权、密钥、授权、数据与备份、依赖、测试、支付、监控、费用上限与重写决策。",
+    },
+  },
+  {
+    slug: "anggaran-it-dan-software-2027-menyusun-portofolio-sistem-bisnis",
+    title: "Anggaran IT dan Software 2027: Menyusun Portofolio Sistem Bisnis",
+    excerpt: "Kerangka anggaran IT 2027 untuk bisnis menengah: inventaris biaya, tiga kelompok portofolio, format usulan, biaya kepemilikan, manfaat, kapasitas, cadangan, dan tinjauan kuartalan.",
+    category: "Strategi Bisnis",
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    tags: ["biaya","vendor","implementasi"],
+    seoTitles: { id: "Anggaran IT dan Software 2027", en: "2027 IT Budget Planning Guide", zh: "2027 年 IT 预算编制指南" },
+    titleTranslations: {
+      en: "2027 IT and Software Budget: Building a Business Systems Portfolio",
+      zh: "2027 年 IT 与软件预算：构建业务系统组合",
+    },
+    excerptTranslations: {
+      en: "A 2027 IT budget framework for mid-sized firms: cost inventory, three portfolio groups, proposal format, ownership cost, benefits, capacity, reserves, and quarterly review.",
+      zh: "中型企业 2027 年 IT 预算框架：成本盘点、三类组合、提案格式、拥有成本、收益估算、人员能力、预备金与季度复盘。",
+    },
+  },
+  {
     slug: "transparansi-ai-act-uni-eropa-pasal-50-chatbot-dan-konten-buatan-ai",
     title: "Transparansi AI Act Pasal 50: Kewajiban untuk Chatbot dan Konten Buatan AI",
     excerpt: "Panduan praktis Pasal 50 AI Act Uni Eropa: pemberitahuan chatbot, penandaan konten buatan AI, peran penyedia dan pemakai, jadwal 2026, inventaris titik AI, bukti kepatuhan, dan rencana dua minggu.",
@@ -706,7 +796,7 @@ export const meta: PostMeta[] = [
     excerpt: "Apa itu Digital Product Passport dalam regulasi ESPR Uni Eropa, jadwal penerapannya mulai dari baterai pada 2027, data apa saja yang perlu disiapkan pemasok dari Indonesia, serta bagaimana ERP, kode produk, dan pelacakan lot membantu eksportir tetap memenuhi syarat pembeli Eropa.",
     category: "Panduan Industri",
     publishedAt: "2026-11-14",
-    updatedAt: "2026-11-14",
+    updatedAt: "2026-11-30",
     tags: ["erp","data","industri"],
     titleTranslations: {
       en: "The EU Digital Product Passport (DPP): Data Readiness and Product Traceability for Indonesian Exporters",
@@ -2255,7 +2345,7 @@ export const meta: PostMeta[] = [
     excerpt: "Penjelasan utang teknis dalam bahasa bisnis, jenis-jenisnya, indikator untuk mengukurnya, cara memprioritaskan, strategi pelunasan, dan cara membicarakannya dengan manajemen.",
     category: "Teknologi",
     publishedAt: "2026-10-22",
-    updatedAt: "2026-10-28",
+    updatedAt: "2026-11-30",
     tags: ["custom-software","biaya","implementasi"],
     titleTranslations: {
       en: "Technical Debt in Business Applications: How to Measure, Prioritize, and Pay It Down",
@@ -2510,7 +2600,7 @@ export const meta: PostMeta[] = [
     excerpt: "Apa yang berubah ketika kode ditulis dengan bantuan AI, peluang nyata bagi bisnis, risiko keamanan dan perawatan, kendali mutu yang wajib, dan pertanyaan untuk calon vendor.",
     category: "Teknologi",
     publishedAt: "2026-10-19",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-11-30",
     tags: ["ai","custom-software","keamanan"],
     titleTranslations: {
       en: "AI Assisted Software Development: Opportunities, Risks, and Quality Control",
@@ -2527,7 +2617,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara kerja pelacakan lot di ERP, aturan FEFO, ketertelusuran dua arah, pemindaian barcode, kesiapan penarikan produk, dan langkah penerapan tanpa memperlambat gudang.",
     category: "ERP & Operasional",
     publishedAt: "2026-10-19",
-    updatedAt: "2026-11-19",
+    updatedAt: "2026-11-30",
     tags: ["erp","inventori","industri"],
     titleTranslations: {
       en: "Lot, Batch, and Expiry Date Tracking with ERP: From FEFO to Product Recalls",
@@ -3139,7 +3229,7 @@ export const meta: PostMeta[] = [
     excerpt: "Memahami risiko komponen pihak ketiga: jenis serangan rantai pasok, daftar komponen, pemindaian kerentanan, pembaruan rutin, lisensi, pengamanan proses rilis, dan pertanyaan untuk vendor.",
     category: "Teknologi",
     publishedAt: "2026-10-13",
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-11-30",
     tags: ["keamanan","custom-software","api"],
     titleTranslations: {
       en: "Dependency and Software Supply Chain Security: Watching for Risk in the Code You Use",
@@ -3496,7 +3586,7 @@ export const meta: PostMeta[] = [
     excerpt: "Membedakan anggaran dan peramalan, memulai dari data historis, menetapkan asumsi eksplisit, skenario sederhana, tanggung jawab per bagian, memantau selisih, peramalan bergulir, perencanaan kas, dan keputusan investasi untuk bisnis kecil dan menengah.",
     category: "Strategi Bisnis",
     publishedAt: "2026-10-10",
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-11-30",
     tags: ["erp","keuangan","pelaporan","data"],
     titleTranslations: {
       en: "Budgeting and Forecasting with ERP Data: From Annual Guesswork to a Monthly Habit",
@@ -3564,7 +3654,7 @@ export const meta: PostMeta[] = [
     excerpt: "Tutup buku yang lambat berasal dari hulu. Cara menyusun kalender penutupan, mencatat di sumber, rekonsiliasi sepanjang bulan, aturan pisah batas, persediaan, jurnal berulang, pemeriksaan, dan penguncian periode.",
     category: "ERP & Operasional",
     publishedAt: "2026-10-09",
-    updatedAt: "2026-11-05",
+    updatedAt: "2026-11-30",
     tags: ["erp","keuangan","pelaporan","otomasi"],
     titleTranslations: {
       en: "A Faster Monthly Close with ERP: From Late Reports to Figures You Can Use",
@@ -4214,7 +4304,7 @@ export const meta: PostMeta[] = [
     excerpt: "Ide aplikasi yang terlalu besar sering tidak pernah dimulai. Pendekatan MVP membantu bisnis membangun versi terkecil yang sudah bermanfaat, lalu mengembangkannya berdasarkan bukti, bukan asumsi.",
     category: "Strategi Bisnis",
     publishedAt: "2026-09-27",
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-11-30",
     tags: [
       "custom-software",
       "mobile",
@@ -4461,7 +4551,7 @@ export const meta: PostMeta[] = [
     excerpt: "Angka penawaran hanya sebagian dari total biaya. Ini komponen yang sering baru muncul setelah project berjalan.",
     category: "Strategi Bisnis",
     publishedAt: "2026-08-21",
-    updatedAt: "2026-11-13",
+    updatedAt: "2026-11-30",
     tags: [
       "biaya",
       "vendor",
@@ -4808,7 +4898,7 @@ export const meta: PostMeta[] = [
     excerpt: "Menutup gudang seharian untuk menghitung stok memang sederhana, tapi mahal. Hitung siklus membuat stok tetap akurat tanpa menghentikan penjualan.",
     category: "ERP & Operasional",
     publishedAt: "2026-07-26",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-11-30",
     tags: [
       "inventori",
       "erp",

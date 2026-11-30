@@ -157,6 +157,7 @@ const en: Block[] = [
   },
   { type: "p", text: "How to frame scope for vendors is covered in [software project briefs and RFPs](/blog/brief-proyek-dan-rfp-software-meminta-penawaran-yang-bisa-dibandingkan)." },
   { type: "p", text: "If you are still unsure the idea will work, start with [a proof of concept and paid pilot](/blog/proof-of-concept-dan-pilot-berbayar-sebelum-kontrak-penuh-software-dan-ai)." },
+  { type: "p", text: "Prototypes made with AI assistants still need [checks before customers use them](/blog/dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa)." },
   {
     type: "cta",
     title: "Have an app idea but not sure where to start?",
@@ -323,6 +324,7 @@ const zh: Block[] = [
   },
   { type: "p", text: "如何为供应商界定范围，参见[软件项目简报与 RFP](/blog/brief-proyek-dan-rfp-software-meminta-penawaran-yang-bisa-dibandingkan)。" },
   { type: "p", text: "如果还不确定想法能否行得通，可以从[概念验证与付费试点](/blog/proof-of-concept-dan-pilot-berbayar-sebelum-kontrak-penuh-software-dan-ai)开始。" },
+  { type: "p", text: "用 AI 助手做出的原型仍需[在客户使用前接受检查](/blog/dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa)。" },
   {
     type: "cta",
     title: "有应用构想,却不知道从哪里开始?",

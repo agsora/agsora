@@ -82,6 +82,7 @@ const en: Block[] = [
   { type: "h2", text: "Conclusion" },
   { type: "p", text: "AI assisted software development is a real change that benefits businesses when it is managed properly. Prototypes come faster, routine work shrinks, and old systems become easier to understand. But AI also speeds up the arrival of mistakes when there is no review, no testing, and no clear data policy." },
   { type: "p", text: "The measure of success is the same as before the AI era: an application that is secure, fits how the business works, can be maintained, and can keep evolving for years. Choose a team that uses AI as a tool to raise quality, not as a shortcut around it." },
+  { type: "p", text: "If you already have an AI-built app, follow [the vibe-coded prototype to production checklist](/blog/dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa)." },
   {
     type: "cta",
     title: "Want to build a business application quickly without sacrificing quality?",
@@ -173,6 +174,7 @@ const zh: Block[] = [
   { type: "h2", text: "结论" },
   { type: "p", text: "借助 AI 进行软件开发是一项真实的变化，只要管理得当，就能让企业受益：原型更快、常规工作减少、老系统更容易理解。但如果缺乏审查、测试和明确的数据政策，AI 也会让错误来得更快。" },
   { type: "p", text: "衡量成功的标准与 AI 时代之前相同：应用安全、符合业务运作方式、可维护，并能在未来多年持续演进。请选择把 AI 当作提升质量的工具，而不是绕过质量的捷径的团队。" },
+  { type: "p", text: "如果已有 AI 生成的应用，请参照[从氛围编程原型到生产的检查清单](/blog/dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa)。" },
   {
     type: "cta",
     title: "想快速开发业务应用又不牺牲质量？",

@@ -95,6 +95,7 @@ export const body: Block[] = [
   { type: "p", text: "Dokumentasi yang kurang adalah salah satu bentuk utang; lihat [dokumentasi teknis dan serah terima proyek software](/blog/dokumentasi-teknis-dan-serah-terima-proyek-software)." },
   { type: "h2", text: "Kesimpulan" },
   { type: "p", text: "Utang teknis adalah bagian wajar dari pengembangan perangkat lunak, sama seperti utang adalah bagian wajar dari pembiayaan bisnis. Masalahnya muncul ketika utang tidak terlihat, tidak diukur, dan tidak pernah dicicil. Dengan indikator yang dipahami bersama, prioritas berdasarkan frekuensi perubahan dan dampak, cicilan rutin di setiap siklus kerja, serta percakapan dalam bahasa bisnis, perusahaan dapat menjaga aplikasinya tetap cepat dikembangkan dan aman dijalankan selama bertahun-tahun." },
+  { type: "p", text: "Contoh utang yang punya tenggat jelas adalah [akhir dukungan PHP 8.2](/blog/end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis)." },
   {
     type: "cta",
     title: "Aplikasi Anda makin lambat dikembangkan?",

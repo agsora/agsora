@@ -180,6 +180,7 @@ export const body: Block[] = [
   },
   { type: "p", text: "Frekuensi penghitungan dapat mengikuti kelompok barang; lihat [analisis ABC-XYZ dan stok pengaman](/blog/analisis-abc-xyz-dan-stok-pengaman-untuk-persediaan-yang-sehat-dengan-erp)." },
   { type: "p", text: "Barang yang sedang dalam perjalanan antar lokasi perlu diperlakukan khusus saat penghitungan; lihat [transfer stok antar gudang dan status in-transit](/blog/transfer-stok-antar-gudang-dan-barang-dalam-perjalanan-in-transit-di-erp)." },
+  { type: "p", text: "Hasil hitung akhir tahun kemudian masuk ke [proses tutup tahun dan saldo awal](/blog/tutup-tahun-di-erp-stok-opname-penyesuaian-dan-saldo-awal-tahun-buku-baru)." },
   {
     type: "cta",
     title: "Lelah menutup toko setiap kali stock opname?",

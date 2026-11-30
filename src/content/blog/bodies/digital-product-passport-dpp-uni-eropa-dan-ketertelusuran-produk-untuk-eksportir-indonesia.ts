@@ -58,5 +58,6 @@ export const body: Block[] = [
   { type: "p", text: "Sekarang, terutama jika Anda menjual baterai, tekstil, furnitur, atau komponen kepada merek besar Eropa. Persiapan data dan perubahan proses biasanya membutuhkan waktu berbulan-bulan." },
   { type: "h2", text: "Kesimpulan" },
   { type: "p", text: "Digital Product Passport mengubah data produk dari dokumen pelengkap menjadi bagian dari produk itu sendiri. Bagi eksportir Indonesia, kesiapan tidak ditentukan oleh teknologi yang paling canggih, tetapi oleh master data yang konsisten, bill of materials yang akurat, dan pelacakan lot dari penerimaan sampai pengiriman. Mulailah dengan memetakan produk, berbicara dengan pembeli, dan menutup celah ketertelusuran di ERP. Langkah ini juga memperkuat kualitas operasional dan posisi tawar di depan pembeli internasional." },
+  { type: "p", text: "Eksportir komoditas juga perlu menyiapkan [data geolokasi dan uji tuntas EUDR](/blog/eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran)." },
   { type: "cta", title: "Siapkan data produk dan ketertelusuran untuk pembeli Eropa",text: "Agsora membantu eksportir dan manufaktur merapikan master data, menerapkan pelacakan lot di ERP, dan menyiapkan integrasi data dengan platform pembeli.",href: "/services/erp",label: "Konsultasi gratis" },
 ];

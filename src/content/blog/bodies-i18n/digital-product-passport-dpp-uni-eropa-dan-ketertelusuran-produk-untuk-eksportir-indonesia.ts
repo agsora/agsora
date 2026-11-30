@@ -58,6 +58,7 @@ const en: Block[] = [
   { type: "p", text: "Now, especially if you sell batteries, textiles, furniture, or components to large European brands. Data preparation and process changes usually take months." },
   { type: "h2", text: "Conclusion" },
   { type: "p", text: "The Digital Product Passport turns product data from a supporting document into part of the product itself. For Indonesian exporters, readiness is not decided by the most advanced technology, but by consistent master data, an accurate bill of materials, and lot tracking from receipt to shipment. Start by mapping products, talking to buyers, and closing traceability gaps in your ERP. These steps also strengthen operational quality and your bargaining position with international buyers." },
+  { type: "p", text: "Commodity exporters also need to prepare [EUDR geolocation and due diligence data](/blog/eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran)." },
   { type: "cta", title: "Prepare product data and traceability for European buyers",text: "Agsora helps exporters and manufacturers clean up master data, implement lot tracking in ERP, and set up data integration with buyer platforms.",href: "/services/erp",label: "Free consultation" },
 ];
 
@@ -119,6 +120,7 @@ const zh: Block[] = [
   { type: "p", text: "现在就开始，尤其是向欧洲大品牌销售电池、纺织品、家具或零部件的企业。数据准备和流程调整通常需要数月时间。" },
   { type: "h2", text: "结论" },
   { type: "p", text: "数字产品护照让产品数据从附属文件变成了产品本身的一部分。对印尼出口商来说，是否准备就绪并不取决于最先进的技术，而取决于一致的主数据、准确的物料清单以及从入库到发货的批次追踪。先梳理产品、与买家沟通，并在 ERP 中弥补可追溯性缺口。这些举措同样能提升运营质量，增强在国际买家面前的议价能力。" },
+  { type: "p", text: "大宗商品出口商还需准备[EUDR 地理定位与尽职调查数据](/blog/eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran)。" },
   { type: "cta", title: "为欧洲买家准备产品数据与可追溯性",text: "Agsora 帮助出口商和制造商整理主数据、在 ERP 中实施批次追踪，并搭建与买家平台的数据集成。",href: "/services/erp",label: "免费咨询" },
 ];
 

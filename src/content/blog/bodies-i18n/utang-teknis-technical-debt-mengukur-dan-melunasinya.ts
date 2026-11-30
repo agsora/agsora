@@ -95,6 +95,7 @@ const en: Block[] = [
   { type: "p", text: "Missing documentation is one form of debt; see [technical documentation and software project handover](/blog/dokumentasi-teknis-dan-serah-terima-proyek-software)." },
   { type: "h2", text: "Conclusion" },
   { type: "p", text: "Technical debt is a normal part of software development, just as debt is a normal part of business financing. The problem arises when debt is invisible, unmeasured, and never repaid. With shared indicators, priorities based on change frequency and impact, regular installments in every work cycle, and conversations in business language, a company can keep its applications fast to develop and safe to run for years." },
+  { type: "p", text: "A debt with a clear deadline is [the end of PHP 8.2 support](/blog/end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis)." },
   {
     type: "cta",
     title: "Is your application getting slower to develop?",
@@ -199,6 +200,7 @@ const zh: Block[] = [
   { type: "p", text: "文档缺失是债务的一种形式；请参阅[技术文档与软件项目交接](/blog/dokumentasi-teknis-dan-serah-terima-proyek-software)。" },
   { type: "h2", text: "结论" },
   { type: "p", text: "技术债务是软件开发中的正常现象，正如负债是企业融资中的正常现象。问题出在债务隐形、未被衡量且从不偿还的时候。借助共同认可的指标、基于修改频率和影响的优先级、每个工作周期的定期偿还，以及用商业语言进行的沟通，企业可以让自己的应用多年来始终保持开发迅速、运行安全。" },
+  { type: "p", text: "有明确期限的技术债之一是[PHP 8.2 停止支持](/blog/end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis)。" },
   {
     type: "cta",
     title: "您的应用开发越来越慢了吗？",

@@ -82,6 +82,7 @@ export const body: Block[] = [
   { type: "h2", text: "Kesimpulan" },
   { type: "p", text: "Pengembangan software dengan bantuan AI adalah perubahan nyata yang menguntungkan bisnis bila dikelola dengan benar. Prototipe lebih cepat, pekerjaan rutin berkurang, dan sistem lama lebih mudah dipahami. Namun AI juga mempercepat munculnya kesalahan bila tidak ada peninjauan, pengujian, dan kebijakan data yang jelas." },
   { type: "p", text: "Ukuran keberhasilannya tetap sama seperti sebelum era AI: aplikasi yang aman, sesuai cara kerja bisnis, dapat dirawat, dan bisa dikembangkan bertahun-tahun ke depan. Pilih tim yang memakai AI sebagai alat untuk meningkatkan mutu, bukan sebagai jalan pintas untuk melewatinya." },
+  { type: "p", text: "Bila Anda sudah punya aplikasi hasil AI, ikuti [daftar periksa prototipe vibe coding menuju produksi](/blog/dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa)." },
   {
     type: "cta",
     title: "Membangun aplikasi bisnis dengan cepat tanpa mengorbankan mutu?",

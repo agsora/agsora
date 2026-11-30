@@ -1,4 +1,9 @@
 import type { Block } from "@/config/blog";
+import { body as b_eudr_untuk_eksportir_indonesia_geolokasi_uji_tuntas_dan_ketertelusuran } from "./eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran";
+import { body as b_end_of_life_php_8_2_dan_runtime_lain_rencana_upgrade_aplikasi_bisnis } from "./end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis";
+import { body as b_tutup_tahun_di_erp_stok_opname_penyesuaian_dan_saldo_awal_tahun_buku_baru } from "./tutup-tahun-di-erp-stok-opname-penyesuaian-dan-saldo-awal-tahun-buku-baru";
+import { body as b_dari_prototipe_vibe_coding_ke_aplikasi_produksi_daftar_periksa } from "./dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa";
+import { body as b_anggaran_it_dan_software_2027_menyusun_portofolio_sistem_bisnis } from "./anggaran-it-dan-software-2027-menyusun-portofolio-sistem-bisnis";
 import { body as b_transparansi_ai_act_uni_eropa_pasal_50_chatbot_dan_konten_buatan_ai } from "./transparansi-ai-act-uni-eropa-pasal-50-chatbot-dan-konten-buatan-ai";
 import { body as b_mengukur_visibilitas_dan_prospek_dari_ai_search_search_console_dan_atribusi } from "./mengukur-visibilitas-dan-prospek-dari-ai-search-search-console-dan-atribusi";
 import { body as b_maklon_dan_subkontrak_produksi_di_erp_bahan_di_mitra_dan_biaya_jasa } from "./maklon-dan-subkontrak-produksi-di-erp-bahan-di-mitra-dan-biaya-jasa";
@@ -318,6 +323,11 @@ import { body as b_sales_and_operations_planning_sop_dengan_data_erp } from "./s
 import { body as b_sistem_manajemen_rental_dan_penyewaan_peralatan } from "./sistem-manajemen-rental-dan-penyewaan-peralatan";
 import { body as b_pemetaan_proses_bisnis_sebelum_membangun_software } from "./pemetaan-proses-bisnis-sebelum-membangun-software";
 export const bodies: Record<string, Block[]> = {
+  "eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran": b_eudr_untuk_eksportir_indonesia_geolokasi_uji_tuntas_dan_ketertelusuran,
+  "end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis": b_end_of_life_php_8_2_dan_runtime_lain_rencana_upgrade_aplikasi_bisnis,
+  "tutup-tahun-di-erp-stok-opname-penyesuaian-dan-saldo-awal-tahun-buku-baru": b_tutup_tahun_di_erp_stok_opname_penyesuaian_dan_saldo_awal_tahun_buku_baru,
+  "dari-prototipe-vibe-coding-ke-aplikasi-produksi-daftar-periksa": b_dari_prototipe_vibe_coding_ke_aplikasi_produksi_daftar_periksa,
+  "anggaran-it-dan-software-2027-menyusun-portofolio-sistem-bisnis": b_anggaran_it_dan_software_2027_menyusun_portofolio_sistem_bisnis,
   "transparansi-ai-act-uni-eropa-pasal-50-chatbot-dan-konten-buatan-ai": b_transparansi_ai_act_uni_eropa_pasal_50_chatbot_dan_konten_buatan_ai,
   "mengukur-visibilitas-dan-prospek-dari-ai-search-search-console-dan-atribusi": b_mengukur_visibilitas_dan_prospek_dari_ai_search_search_console_dan_atribusi,
   "maklon-dan-subkontrak-produksi-di-erp-bahan-di-mitra-dan-biaya-jasa": b_maklon_dan_subkontrak_produksi_di_erp_bahan_di_mitra_dan_biaya_jasa,

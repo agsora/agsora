@@ -195,6 +195,7 @@ export const body: Block[] = [
     text: "Biaya project software yang sebenarnya jarang sama dengan angka di halaman penawaran. Dengan melihat seluruh komponen, yang terlihat maupun yang tersembunyi, dan membandingkannya dalam rentang beberapa tahun, Anda bisa memilih bukan yang paling murah hari ini, tetapi yang paling masuk akal untuk bisnis Anda ke depan.",
   },
   { type: "p", text: "Untuk memberi gambaran biaya kepada calon klien di website, lihat [kalkulator harga dan estimator online](/blog/kalkulator-harga-dan-estimator-online-sebagai-lead-magnet-website-b2b)." },
+  { type: "p", text: "Gabungkan hitungan tiap proyek ke dalam [portofolio anggaran IT 2027](/blog/anggaran-it-dan-software-2027-menyusun-portofolio-sistem-bisnis)." },
   {
     type: "cta",
     title: "Ingin gambaran biaya yang jujur sejak awal?",
