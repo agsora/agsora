@@ -6,6 +6,96 @@ import type { PostMeta } from "@/config/blog";
  */
 export const meta: PostMeta[] = [
   {
+    slug: "masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis",
+    title: "Sertifikat TLS 100 Hari: Otomatisasi SSL untuk Website Bisnis",
+    excerpt: "Jadwal pemendekan masa berlaku sertifikat TLS hingga 47 hari, tenggat 15 Maret 2027, inventaris, ACME, validasi domain, pemantauan, risiko pinning, dan rencana kerja.",
+    category: "Website & Digital",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    tags: ["website","keamanan","infrastruktur"],
+    seoTitles: { id: "Sertifikat TLS 100 Hari", en: "100-Day TLS Certificates: Automate SSL", zh: "TLS 证书 100 天与自动续期" },
+    titleTranslations: {
+      en: "TLS Certificates Move to 100 Days: Automating SSL for Business Websites",
+      zh: "TLS 证书缩短至 100 天：企业网站 SSL 自动化",
+    },
+    excerptTranslations: {
+      en: "The shrinking TLS certificate lifetime, the 15 March 2027 step, inventory, ACME automation, domain validation, monitoring, pinning risks, and a practical rollout plan.",
+      zh: "TLS 证书有效期缩短时间表、2027 年 3 月 15 日节点、证书盘点、ACME 自动化、域名验证、监控、证书固定风险与实施计划。",
+    },
+  },
+  {
+    slug: "end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis",
+    title: "End of Support Windows Server 2016: Rencana Migrasi Server Bisnis",
+    excerpt: "Dukungan Windows Server 2016 berakhir Januari 2027. Inventaris server, upgrade, migrasi, cloud, ESU, pengaman sementara, prioritas, uji, dan rencana enam minggu.",
+    category: "Teknologi",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    tags: ["infrastruktur","keamanan","migrasi-data"],
+    seoTitles: { id: "Windows Server 2016 End of Support", en: "Windows Server 2016 End of Support", zh: "Windows Server 2016 停止支持" },
+    titleTranslations: {
+      en: "Windows Server 2016 End of Support: Migration Planning",
+      zh: "Windows Server 2016 停止支持：服务器迁移规划",
+    },
+    excerptTranslations: {
+      en: "Windows Server 2016 support ends January 2027. Inventory, upgrade, migration, cloud, ESU, interim safeguards, priorities, testing, and a six-week plan.",
+      zh: "Windows Server 2016 支持将于 2027 年 1 月结束。涵盖服务器盘点、升级、迁移、上云、ESU、过渡防护、优先级、测试与六周计划。",
+    },
+  },
+  {
+    slug: "cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp",
+    title: "CBAM 2027 untuk Eksportir Indonesia: Menyiapkan Data Emisi dari ERP",
+    excerpt: "CBAM bagi eksportir baja, aluminium, dan pupuk: jadwal 2027, data aktual atau default, pencatatan energi dan bahan, alokasi, paket data pembeli, kontrak, dan rencana 90 hari.",
+    category: "ERP & Operasional",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    tags: ["data","industri","pelaporan"],
+    seoTitles: { id: "CBAM 2027 untuk Eksportir Indonesia", en: "CBAM 2027: Emissions Data from ERP", zh: "CBAM 2027 出口商数据指南" },
+    titleTranslations: {
+      en: "CBAM 2027 for Exporters: Building Product Emissions Data from ERP",
+      zh: "2027 年 CBAM：用 ERP 准备产品排放数据",
+    },
+    excerptTranslations: {
+      en: "CBAM for steel, aluminium, and fertiliser exporters: 2027 dates, actual or default values, energy and material records, allocation, buyer data packages, contracts, and a 90-day plan.",
+      zh: "面向钢铁、铝和化肥出口商的 CBAM 指南：2027 年节点、实际值与缺省值、能耗与物料记录、分摊、买家数据包、合同与 90 天计划。",
+    },
+  },
+  {
+    slug: "perencanaan-stok-menjelang-imlek-dan-lebaran-2027-dengan-erp",
+    title: "Perencanaan Stok Imlek dan Lebaran 2027 dengan ERP",
+    excerpt: "Susun stok impor, kas, gudang, dan tenaga kerja untuk Imlek dan Lebaran 2027: kalender libur, hitung mundur waktu tunggu, ABC-XYZ, proyeksi kas, THR, dan rapat mingguan.",
+    category: "ERP & Operasional",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    tags: ["inventori","operasional","keuangan"],
+    seoTitles: { id: "Stok Imlek dan Lebaran 2027", en: "Chinese New Year 2027 Stock Planning", zh: "2027 春节与开斋节备货计划" },
+    titleTranslations: {
+      en: "Stock Planning for Chinese New Year and Eid 2027 with ERP",
+      zh: "2027 年春节与开斋节备货：ERP 库存计划",
+    },
+    excerptTranslations: {
+      en: "Plan imports, cash, warehouse, and labour for Chinese New Year and Eid 2027: holiday calendar, backward lead times, ABC-XYZ, cash forecast, allowances, and weekly reviews.",
+      zh: "规划 2027 年春节与开斋节的进口、资金、仓储与人手：假期日历、交期倒推、ABC-XYZ、现金预测、节日津贴与每周复盘。",
+    },
+  },
+  {
+    slug: "identitas-dan-hak-akses-ai-agent-di-aplikasi-bisnis",
+    title: "Identitas dan Hak Akses AI Agent di Aplikasi Bisnis",
+    excerpt: "Cara memberi AI agent identitas sendiri dan hak akses minimum: matriks tindakan, penegakan di API, kredensial pendek, persetujuan manusia, log, tombol henti, dan rencana 30 hari.",
+    category: "Teknologi",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    tags: ["ai","keamanan","otomasi"],
+    seoTitles: { id: "Hak Akses AI Agent untuk Bisnis", en: "AI Agent Identity and Access Control", zh: "AI 智能体身份与权限管理" },
+    titleTranslations: {
+      en: "AI Agent Identity and Access Control in Business Applications",
+      zh: "业务应用中的 AI 智能体身份与权限管理",
+    },
+    excerptTranslations: {
+      en: "Give AI agents their own identity and least privilege: action matrix, API enforcement, short-lived credentials, human approval, logs, stop switch, and a 30-day plan.",
+      zh: "为 AI 智能体设置独立身份与最小权限：操作矩阵、接口层强制、短期凭据、人工审批、日志、停止开关与 30 天计划。",
+    },
+  },
+  {
     slug: "eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran",
     title: "EUDR untuk Eksportir Indonesia: Geolokasi, Uji Tuntas, dan Ketertelusuran",
     excerpt: "Persiapan EUDR bagi eksportir: tanggal berlaku, tujuh komoditas, geolokasi kebun, model data lot, neraca massa, penilaian risiko, paket data pembeli, kontrak, dan rencana 30 hari.",
@@ -29,7 +119,7 @@ export const meta: PostMeta[] = [
     excerpt: "PHP 8.2 berakhir 31 Desember 2026. Jadwal PHP dan Node.js, inventaris aplikasi, prioritas risiko, pilihan versi, tes, upgrade bertahap, rilis, pengembalian, serta CMS dan plugin.",
     category: "Teknologi",
     publishedAt: "2026-11-30",
-    updatedAt: "2026-11-30",
+    updatedAt: "2026-12-01",
     tags: ["infrastruktur","keamanan","custom-software"],
     seoTitles: { id: "End of Life PHP 8.2: Rencana Upgrade", en: "PHP 8.2 End of Life Upgrade Plan", zh: "PHP 8.2 停止支持升级指南" },
     titleTranslations: {
@@ -383,7 +473,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara menyusun rencana pemulihan bencana untuk ERP, kasir, dan website: analisis dampak bisnis, RTO dan RPO, tingkat pemulihan, strategi teknis, perlindungan dari ransomware, runbook, prosedur manual, dan pengujian restore yang rutin.",
     category: "Teknologi",
     publishedAt: "2026-11-24",
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-12-01",
     tags: ["keamanan","infrastruktur","operasional"],
     titleTranslations: {
       en: "Disaster Recovery and Business Continuity: RTO, RPO, and Recovery Planning",
@@ -489,7 +579,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara mengelompokkan barang dengan analisis ABC (nilai) dan XYZ (kestabilan permintaan), menentukan stok pengaman dan titik pesan ulang, menetapkan target layanan per kelompok, menangani barang lambat, serta memantau perputaran stok di ERP.",
     category: "ERP & Operasional",
     publishedAt: "2026-11-23",
-    updatedAt: "2026-11-23",
+    updatedAt: "2026-12-01",
     tags: ["inventori","erp","data"],
     titleTranslations: {
       en: "ABC-XYZ Analysis and Safety Stock for Healthy Inventory with ERP",
@@ -796,7 +886,7 @@ export const meta: PostMeta[] = [
     excerpt: "Apa itu Digital Product Passport dalam regulasi ESPR Uni Eropa, jadwal penerapannya mulai dari baterai pada 2027, data apa saja yang perlu disiapkan pemasok dari Indonesia, serta bagaimana ERP, kode produk, dan pelacakan lot membantu eksportir tetap memenuhi syarat pembeli Eropa.",
     category: "Panduan Industri",
     publishedAt: "2026-11-14",
-    updatedAt: "2026-11-30",
+    updatedAt: "2026-12-01",
     tags: ["erp","data","industri"],
     titleTranslations: {
       en: "The EU Digital Product Passport (DPP): Data Readiness and Product Traceability for Indonesian Exporters",
@@ -1273,7 +1363,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara menentukan seberapa mandiri AI agent boleh bertindak: tingkat otonomi per jenis tindakan, antarmuka persetujuan, antrean tinjauan, ukuran efektivitas kontrol manusia, jejak audit, dan pola penerapan di dokumen, layanan pelanggan, dan keuangan.",
     category: "Teknologi",
     publishedAt: "2026-11-09",
-    updatedAt: "2026-11-09",
+    updatedAt: "2026-12-01",
     tags: ["ai","otomasi","keamanan"],
     titleTranslations: {
       en: "Human-in-the-Loop: Designing Human Approval for AI Agents in Business Processes",
@@ -1936,7 +2026,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara mengelola kata sandi, kunci API, dan token aplikasi: tempat penyimpanan yang benar, pemisahan lingkungan, rotasi, deteksi kebocoran, dan prosedur bila secret bocor.",
     category: "Teknologi",
     publishedAt: "2026-10-26",
-    updatedAt: "2026-11-27",
+    updatedAt: "2026-12-01",
     tags: ["keamanan","integrasi","infrastruktur"],
     titleTranslations: {
       en: "Secrets and API Key Management in Business Applications: Storing, Rotating, and Detecting Credential Leaks",
@@ -2549,7 +2639,7 @@ export const meta: PostMeta[] = [
     excerpt: "Data ERP yang dibutuhkan, metode statistik hingga machine learning, mengukur akurasi dan bias ramalan, serta menghubungkannya ke stok pengaman dan pesanan pembelian.",
     category: "ERP & Operasional",
     publishedAt: "2026-10-20",
-    updatedAt: "2026-11-23",
+    updatedAt: "2026-12-01",
     tags: ["ai","inventori","data"],
     titleTranslations: {
       en: "Demand Forecasting with AI and ERP Data: A Realistic Guide for Stock and Purchasing",
@@ -2583,7 +2673,7 @@ export const meta: PostMeta[] = [
     excerpt: "Apa itu MCP, cara kerjanya, kapan layak dipakai, contoh penerapan di ERP dan CRM, kendali keamanan, serta langkah menerapkannya secara bertahap dan aman.",
     category: "Teknologi",
     publishedAt: "2026-10-19",
-    updatedAt: "2026-10-21",
+    updatedAt: "2026-12-01",
     tags: ["ai","integrasi","api"],
     titleTranslations: {
       en: "Model Context Protocol (MCP) for Business: Connecting AI to Your ERP, CRM, and Internal Systems",
@@ -2634,7 +2724,7 @@ export const meta: PostMeta[] = [
     excerpt: "Mengapa pembeli meminta data emisi, memahami cakupan 1, 2, dan 3, data ERP yang bisa dipakai, merancang pencatatan yang siap dilaporkan, dan langkah memulai bertahap.",
     category: "ERP & Operasional",
     publishedAt: "2026-10-19",
-    updatedAt: "2026-11-14",
+    updatedAt: "2026-12-01",
     tags: ["erp","pelaporan","data"],
     titleTranslations: {
       en: "ESG and Carbon Footprint Reporting with ERP Data: A Guide for Suppliers and Exporters",
@@ -3807,7 +3897,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara merancang pemantauan yang realistis: apa yang dipantau, pemeriksaan alur, peringatan yang tidak melelahkan, pencatatan kesalahan, halaman status, dan penanganan insiden dengan tenang.",
     category: "Teknologi",
     publishedAt: "2026-10-08",
-    updatedAt: "2026-10-26",
+    updatedAt: "2026-12-01",
     tags: ["infrastruktur","keamanan","operasional"],
     titleTranslations: {
       en: "Monitoring and Uptime for Business Websites and Apps: Knowing There Is a Problem Before Customers Complain",

@@ -122,6 +122,7 @@ export const body: Block[] = [
   { type: "h2", text: "Penutup" },
   { type: "p", text: "Monitoring bukan tentang menghindari semua gangguan, melainkan tentang mengetahuinya lebih cepat, memahaminya lebih baik, dan memulihkannya dengan lebih tenang. Pemeriksaan dari sudut pandang pengguna, peringatan yang bermakna, pencatatan yang rapi, komunikasi yang jujur, dan kebiasaan belajar dari setiap insiden membuat sistem makin tangguh dari waktu ke waktu." },
   { type: "p", text: "Mulailah kecil dengan hal yang paling merugikan bila mati, lalu kembangkan seiring bisnis tumbuh. Dengan begitu Anda tidak lagi bergantung pada pelanggan untuk memberi tahu bahwa ada yang salah." },
+  { type: "p", text: "Sertifikat juga perlu dipantau karena [masa berlaku TLS makin pendek](/blog/masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis)." },
   {
     type: "cta",
     title: "Ingin sistem yang dipantau dan dirawat dengan baik setelah diluncurkan?",

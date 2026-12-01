@@ -66,6 +66,7 @@ const en: Block[] = [
   { type: "p", text: "7. Record lessons: items that changed group, stockout events, and effect on working capital." },
   { type: "h2", text: "Closing" },
   { type: "p", text: "ABC-XYZ and safety stock are not complicated techniques, but the results are real: better-directed working capital, fewer stockouts of important items, and a fairer warehouse workload. The keys are honest data, parameters stored in the ERP, and regular review. Start with one category, measure the effect, then expand. If you want to apply item classification, safety stock, and automatic purchase suggestions in an ERP that fits your business pattern, the Agsora team can help prepare the data and design a staged rollout." },
+  { type: "p", text: "Apply this grouping to [stock planning for Chinese New Year and Eid 2027](/blog/perencanaan-stok-menjelang-imlek-dan-lebaran-2027-dengan-erp)." },
   { type: "cta", title: "Manage inventory with data, not guesses",text: "Talk through your stock data and demand patterns with the Agsora team to design item classification and purchase suggestions in your ERP.",href: "/services/erp",label: "Free consultation" },
 ];
 
@@ -135,6 +136,7 @@ const zh: Block[] = [
   { type: "p", text: "7. 记录经验：换组的物料、缺货事件，以及对营运资金的影响。" },
   { type: "h2", text: "结语" },
   { type: "p", text: "ABC-XYZ 与安全库存并不是复杂的技术，但成效是实实在在的：营运资金更有方向，重要物料缺货减少，仓库工作量分配更公平。关键在于真实的数据、保存在 ERP 中的参数以及定期复核。请从一个类别开始，衡量影响，再逐步扩展。如果您希望在符合自身业务模式的 ERP 中落实物料分类、安全库存和自动采购建议，Agsora 团队可以协助准备数据并设计分阶段实施方案。" },
+  { type: "p", text: "可将这一分组方法用于 [2027 年春节与开斋节备货计划](/blog/perencanaan-stok-menjelang-imlek-dan-lebaran-2027-dengan-erp)。" },
   { type: "cta", title: "用数据而非猜测来管理库存",text: "与 Agsora 团队讨论您的库存数据和需求模式，在 ERP 中设计物料分类与采购建议。",href: "/services/erp",label: "免费咨询" },
 ];
 

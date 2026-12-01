@@ -57,5 +57,6 @@ export const body: Block[] = [
   { type: "p", text: "7. Jadwalkan pengujian ulang dan peninjauan rencana, misalnya setiap kuartal atau setelah perubahan besar." },
   { type: "h2", text: "Penutup" },
   { type: "p", text: "Disaster recovery bukan soal membeli teknologi paling mahal, melainkan memutuskan dengan sadar berapa lama dan berapa banyak data yang dapat Anda relakan, lalu membuktikan lewat pengujian bahwa target itu tercapai. Mulailah dari proses yang paling penting, tetapkan RTO dan RPO bersama pemilik bisnis, dan uji pemulihan sebelum gangguan sungguhan datang." },
+  { type: "p", text: "Server yang kehilangan dukungan perlu masuk skenario pemulihan; lihat [rencana migrasi Windows Server 2016](/blog/end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis)." },
   { type: "cta", title: "Pastikan bisnis Anda bisa pulih setelah gangguan",text: "Diskusikan sistem kritis, target RTO dan RPO, serta kondisi backup Anda dengan tim Agsora untuk menyusun rencana pemulihan yang realistis dan teruji.",href: "/services/custom-software",label: "Konsultasi gratis" },
 ];

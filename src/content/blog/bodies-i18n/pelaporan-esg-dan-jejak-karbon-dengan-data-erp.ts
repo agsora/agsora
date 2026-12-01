@@ -94,6 +94,7 @@ const en: Block[] = [
   { type: "p", text: "On that foundation, sustainability reporting turns from an exhausting annual exercise into a by product of good daily records, and a source of insight for reducing costs." },
   { type: "p", text: "For reporting to donors and stakeholders, see [ERP for foundations and nonprofits](/blog/erp-untuk-yayasan-dan-lembaga-nirlaba-donasi-dana-terikat-dan-pelaporan-donor)." },
   { type: "p", text: "The same data also feeds [the EU Digital Product Passport](/blog/digital-product-passport-dpp-uni-eropa-dan-ketertelusuran-produk-untuk-eksportir-indonesia) for exporters." },
+  { type: "p", text: "For EU buyers in covered sectors, continue with [preparing CBAM data from ERP](/blog/cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp)." },
   {
     type: "cta",
     title: "Want your ERP data ready to answer buyers' ESG requests?",
@@ -197,6 +198,7 @@ const zh: Block[] = [
   { type: "p", text: "有了这一基础，可持续发展报告就会从令人疲惫的年度任务，变成良好日常记录的副产品，同时也成为降低成本的洞察来源。" },
   { type: "p", text: "关于向捐助方和利益相关方报告，请参阅[基金会与非营利组织的 ERP](/blog/erp-untuk-yayasan-dan-lembaga-nirlaba-donasi-dana-terikat-dan-pelaporan-donor)。" },
   { type: "p", text: "同样的数据也可用于出口商的[欧盟数字产品护照](/blog/digital-product-passport-dpp-uni-eropa-dan-ketertelusuran-produk-untuk-eksportir-indonesia)。" },
+  { type: "p", text: "面向欧盟覆盖行业的买家，请进一步阅读[用 ERP 准备 CBAM 数据](/blog/cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp)。" },
   {
     type: "cta",
     title: "希望您的 ERP 数据能随时回应买家的 ESG 要求吗？",

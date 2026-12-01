@@ -48,6 +48,7 @@ const en: Block[] = [
   { type: "p", text: "Update documentation: active versions, environment setup, configuration changes, and dependencies deliberately held back with reasons. Enable tools that notify you of security updates and name one person to review them monthly. With that habit, the next upgrade takes days rather than becoming a months-long emergency. Such documentation also eases vendor changes, as covered in [software project handover](/blog/dokumentasi-teknis-dan-serah-terima-proyek-software). If changes touch database structure, plan them with [zero-downtime database migration](/blog/migrasi-database-tanpa-downtime-untuk-aplikasi-bisnis)." },
   { type: "h2", text: "A short plan" },
   { type: "p", text: "In week one, finish the inventory and risk scores. In week two, prepare tested backups, a test environment, and tests for critical flows. In weeks three and four, clear warnings and dependencies on priority applications. Then release them one at a time, monitor errors and performance, and update the inventory. Schedule a review twice a year so the next date, including Node.js 22 in April 2027, never arrives as a surprise." },
+  { type: "p", text: "Check the operating system too, especially with [Windows Server 2016 support ending](/blog/end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis)." },
   { type: "cta", title: "Is your application still on an old version?",text: "AG·SORA helps assess your code, sequence the upgrade, and release it without disrupting daily operations.",href: "/services/custom-software",label: "Free consultation" },
 ];
 
@@ -99,6 +100,7 @@ const zh: Block[] = [
   { type: "p", text: "更新文档：现行版本、环境搭建方法、配置变更，以及有意暂缓升级的依赖及原因。启用安全更新提醒工具，指定专人每月复核。养成习惯后，下次升级只需几天，而不是持续数月的紧急项目。这类文档也便于更换供应商，见[软件项目交接](/blog/dokumentasi-teknis-dan-serah-terima-proyek-software)。若涉及数据库结构，应按[零停机数据库迁移](/blog/migrasi-database-tanpa-downtime-untuk-aplikasi-bisnis)规划。" },
   { type: "h2", text: "简明计划" },
   { type: "p", text: "第一周完成清单和风险评分。第二周准备经过验证的备份、测试环境和关键流程测试。第三、四周清理优先应用的警告与依赖。之后逐个发布，监控错误与性能，并更新清单。每年复盘两次，让下一个期限（包括 2027 年 4 月的 Node.js 22）不再成为意外。" },
+  { type: "p", text: "操作系统也要检查，尤其是 [Windows Server 2016 即将停止支持](/blog/end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis)。" },
   { type: "cta", title: "应用还停留在旧版本？",text: "AG·SORA 帮助评估代码、排定升级顺序，并在不影响日常运营的情况下发布。",href: "/services/custom-software",label: "免费咨询" },
 ];
 

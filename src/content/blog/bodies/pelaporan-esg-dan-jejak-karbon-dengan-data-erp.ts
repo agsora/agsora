@@ -94,6 +94,7 @@ export const body: Block[] = [
   { type: "p", text: "Dengan fondasi tersebut, laporan keberlanjutan berubah dari pekerjaan tahunan yang melelahkan menjadi hasil sampingan dari pencatatan harian yang baik, sekaligus sumber wawasan untuk menekan biaya." },
   { type: "p", text: "Untuk pelaporan kepada donor dan pemangku kepentingan, lihat [ERP untuk yayasan dan lembaga nirlaba](/blog/erp-untuk-yayasan-dan-lembaga-nirlaba-donasi-dana-terikat-dan-pelaporan-donor)." },
   { type: "p", text: "Data yang sama juga menjadi bahan [Digital Product Passport Uni Eropa](/blog/digital-product-passport-dpp-uni-eropa-dan-ketertelusuran-produk-untuk-eksportir-indonesia) bagi eksportir." },
+  { type: "p", text: "Untuk pembeli Uni Eropa di sektor tertentu, lanjutkan ke [penyiapan data CBAM dari ERP](/blog/cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp)." },
   {
     type: "cta",
     title: "Ingin data ERP Anda siap menjawab permintaan ESG dari pembeli?",

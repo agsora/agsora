@@ -70,6 +70,7 @@ const en: Block[] = [
   { type: "p", text: "It depends on the sector and type of decision. For decisions with significant impact on individuals, many governance frameworks recommend human oversight. Consult legal counsel for your case." },
   { type: "h2", text: "Conclusion" },
   { type: "p", text: "Human-in-the-loop is not a sign that AI is not ready, but a way to build automation that can be trusted. Set the autonomy level per action type, design approval interfaces that give context, manage queues so they do not become a bottleneck, and measure whether human control truly works. With corrections continually feeding back into the system, the room for AI autonomy can be widened gradually and safely." },
+  { type: "p", text: "Approvals are stronger when paired with [agent identity and least privilege](/blog/identitas-dan-hak-akses-ai-agent-di-aplikasi-bisnis)." },
   { type: "cta", title: "Design AI agents that are safe and controlled",text: "The Agsora team helps build AI-based automation with approval flows, permission limits, and audit trails that fit your business processes.",href: "/services/ai-automation",label: "Free consultation" },
 ];
 
@@ -143,6 +144,7 @@ const zh: Block[] = [
   { type: "p", text: "取决于行业和决策类型。对于对个人有重大影响的决定，许多治理框架建议有人工监督。请就你的情况咨询法律顾问。" },
   { type: "h2", text: "结论" },
   { type: "p", text: "人在回路并不意味着 AI 还没准备好，而是构建可信自动化的方式。按操作类型设定自主级别，设计提供上下文的审批界面，管理队列以免成为瓶颈，并衡量人工控制是否真正起作用。随着纠正持续反馈到系统中，AI 的自主空间可以逐步、安全地扩大。" },
+  { type: "p", text: "审批与[智能体身份和最小权限](/blog/identitas-dan-hak-akses-ai-agent-di-aplikasi-bisnis)配合使用会更有效。" },
   { type: "cta", title: "设计安全可控的 AI 代理",text: "Agsora 团队帮助构建基于 AI 的自动化，配备符合你业务流程的审批流、权限限制和审计轨迹。",href: "/services/ai-automation",label: "免费咨询" },
 ];
 

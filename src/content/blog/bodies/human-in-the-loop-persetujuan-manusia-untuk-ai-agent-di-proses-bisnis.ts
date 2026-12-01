@@ -70,5 +70,6 @@ export const body: Block[] = [
   { type: "p", text: "Tergantung sektor dan jenis keputusan. Untuk keputusan yang berdampak signifikan pada individu, banyak kerangka tata kelola menganjurkan pengawasan manusia. Konsultasikan dengan penasihat hukum untuk kasus Anda." },
   { type: "h2", text: "Kesimpulan" },
   { type: "p", text: "Human-in-the-loop bukan tanda bahwa AI belum siap, melainkan cara membangun otomatisasi yang dapat dipercaya. Tentukan tingkat otonomi per jenis tindakan, rancang antarmuka persetujuan yang memberi konteks, kelola antrean agar tidak menjadi hambatan, dan ukur apakah kontrol manusia benar-benar bekerja. Dengan koreksi yang terus dipakai untuk memperbaiki sistem, ruang otonomi AI dapat diperluas secara bertahap dan aman." },
+  { type: "p", text: "Persetujuan akan lebih kuat bila disertai [identitas dan hak akses minimum untuk agen](/blog/identitas-dan-hak-akses-ai-agent-di-aplikasi-bisnis)." },
   { type: "cta", title: "Rancang AI agent yang aman dan terkendali",text: "Tim Agsora membantu membangun otomatisasi berbasis AI dengan alur persetujuan, batas izin, dan jejak audit yang sesuai proses bisnis Anda.",href: "/services/ai-automation",label: "Konsultasi gratis" },
 ];

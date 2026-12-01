@@ -57,6 +57,7 @@ const en: Block[] = [
   { type: "p", text: "7. Schedule retests and plan reviews, for example every quarter or after major changes." },
   { type: "h2", text: "Closing" },
   { type: "p", text: "Disaster recovery is not about buying the most expensive technology; it is about consciously deciding how long and how much data you can afford to lose, then proving through testing that the target can be met. Start with the most important process, set RTO and RPO with the business owner, and test recovery before a real disruption arrives." },
+  { type: "p", text: "Servers losing support belong in recovery scenarios; see the [Windows Server 2016 migration plan](/blog/end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis)." },
   { type: "cta", title: "Make sure your business can recover after a disruption",text: "Discuss your critical systems, RTO and RPO targets, and current backups with the Agsora team to build a realistic, tested recovery plan.",href: "/services/custom-software",label: "Free consultation" },
 ];
 
@@ -117,6 +118,7 @@ const zh: Block[] = [
   { type: "p", text: "7. 安排复测和方案评审，例如每季度一次，或在重大变更之后。" },
   { type: "h2", text: "结语" },
   { type: "p", text: "灾难恢复不是购买最昂贵的技术，而是有意识地决定您能承受多长时间和多少数据的损失，然后通过测试证明目标能够达成。请从最重要的流程开始，与业务负责人一起设定 RTO 和 RPO，并在真正的故障到来之前测试恢复。" },
+  { type: "p", text: "失去支持的服务器应纳入恢复场景，参见 [Windows Server 2016 迁移计划](/blog/end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis)。" },
   { type: "cta", title: "确保您的业务在故障后能够恢复",text: "与 Agsora 团队讨论您的关键系统、RTO 与 RPO 目标以及当前的备份状况，制定切实可行、经过测试的恢复方案。",href: "/services/custom-software",label: "免费咨询" },
 ];
 

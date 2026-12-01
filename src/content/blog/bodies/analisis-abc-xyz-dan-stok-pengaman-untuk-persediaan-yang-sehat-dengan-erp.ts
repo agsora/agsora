@@ -66,5 +66,6 @@ export const body: Block[] = [
   { type: "p", text: "7. Catat pelajaran: barang yang berpindah kelompok, kejadian kehabisan stok, dan dampak pada modal kerja." },
   { type: "h2", text: "Penutup" },
   { type: "p", text: "ABC-XYZ dan stok pengaman bukan teknik yang rumit, tetapi hasilnya nyata: modal kerja yang lebih terarah, kekosongan barang penting yang berkurang, dan beban kerja gudang yang lebih adil. Kuncinya adalah data yang jujur, parameter yang tersimpan di ERP, dan peninjauan berkala. Mulailah dari satu kategori, ukur dampaknya, lalu perluas. Jika Anda ingin menerapkan klasifikasi barang, stok pengaman, dan usulan pembelian otomatis di ERP yang sesuai dengan pola bisnis Anda, tim Agsora dapat membantu menyiapkan data dan rancangan penerapan bertahap." },
+  { type: "p", text: "Terapkan pengelompokan ini pada [perencanaan stok Imlek dan Lebaran 2027](/blog/perencanaan-stok-menjelang-imlek-dan-lebaran-2027-dengan-erp)." },
   { type: "cta", title: "Atur persediaan berdasarkan data, bukan tebakan",text: "Diskusikan data stok dan pola permintaan Anda dengan tim Agsora untuk merancang klasifikasi barang dan usulan pembelian di ERP.",href: "/services/erp",label: "Konsultasi gratis" },
 ];

@@ -40,7 +40,7 @@
   0
  ],
  "analisis-abc-xyz-dan-stok-pengaman-untuk-persediaan-yang-sehat-dengan-erp": [
-  1560,
+  1570,
   1
  ],
  "analitik-website-dan-aplikasi-mobile-untuk-keputusan": [
@@ -121,6 +121,10 @@
  ],
  "caching-dan-cdn-mempercepat-website-dan-aplikasi-bisnis": [
   2197,
+  1
+ ],
+ "cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp": [
+  1580,
   1
  ],
  "chatbot-ai-berbasis-pengetahuan-perusahaan-dengan-rag": [
@@ -224,7 +228,7 @@
   1
  ],
  "digital-product-passport-dpp-uni-eropa-dan-ketertelusuran-produk-untuk-eksportir-indonesia": [
-  1771,
+  1784,
   1
  ],
  "digitalisasi-bisnis-keluarga-generasi-penerus": [
@@ -236,7 +240,7 @@
   0
  ],
  "disaster-recovery-dan-kesinambungan-bisnis-rto-rpo-untuk-aplikasi-bisnis": [
-  1593,
+  1607,
   1
  ],
  "docker-dan-container-untuk-aplikasi-bisnis-kapan-perlu-dan-kapan-berlebihan": [
@@ -264,7 +268,11 @@
   0
  ],
  "end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis": [
-  1501,
+  1512,
+  1
+ ],
+ "end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis": [
+  1569,
   1
  ],
  "erp-dan-visibilitas-arus-kas": [
@@ -392,7 +400,11 @@
   1
  ],
  "human-in-the-loop-persetujuan-manusia-untuk-ai-agent-di-proses-bisnis": [
-  1546,
+  1559,
+  1
+ ],
+ "identitas-dan-hak-akses-ai-agent-di-aplikasi-bisnis": [
+  1568,
   1
  ],
  "implementasi-erp-bertahap-atau-big-bang-strategi-go-live": [
@@ -608,11 +620,15 @@
   1
  ],
  "manajemen-secret-dan-kunci-api-di-aplikasi-bisnis": [
-  1956,
+  1967,
   1
  ],
  "manajemen-waralaba-dan-jaringan-cabang-dengan-sistem-terpusat": [
   2068,
+  1
+ ],
+ "masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis": [
+  1519,
   1
  ],
  "master-data-erp-kode-barang-pelanggan-pemasok": [
@@ -728,7 +744,7 @@
   1
  ],
  "model-context-protocol-mcp-menghubungkan-ai-dengan-sistem-bisnis": [
-  1849,
+  1859,
   1
  ],
  "model-harga-proyek-software-fixed-price-time-and-material-retainer": [
@@ -744,7 +760,7 @@
   0
  ],
  "monitoring-dan-uptime-website-aplikasi-bisnis": [
-  2312,
+  2322,
   1
  ],
  "monolit-atau-microservices-arsitektur-aplikasi-bisnis": [
@@ -800,7 +816,7 @@
   1
  ],
  "pelaporan-esg-dan-jejak-karbon-dengan-data-erp": [
-  1632,
+  1646,
   1
  ],
  "pelindungan-data-pribadi-untuk-website-dan-aplikasi": [
@@ -892,7 +908,7 @@
   1
  ],
  "peramalan-permintaan-dengan-ai-dan-data-erp": [
-  1606,
+  1617,
   1
  ],
  "perencanaan-anggaran-dan-peramalan-dengan-data-erp": [
@@ -901,6 +917,10 @@
  ],
  "perencanaan-stok-dan-pembelian-ulang": [
   2090,
+  1
+ ],
+ "perencanaan-stok-menjelang-imlek-dan-lebaran-2027-dengan-erp": [
+  1530,
   1
  ],
  "performa-database-dan-aplikasi-bisnis-yang-melambat": [

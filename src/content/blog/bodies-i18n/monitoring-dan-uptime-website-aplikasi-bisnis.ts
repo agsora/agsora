@@ -122,6 +122,7 @@ const en: Block[] = [
   { type: "h2", text: "Closing" },
   { type: "p", text: "Monitoring is not about avoiding every disruption but about knowing sooner, understanding better, and recovering more calmly. Checks from the user's point of view, meaningful alerts, tidy records, honest communication, and the habit of learning from each incident make a system stronger over time." },
   { type: "p", text: "Start small with what hurts most when down, then grow as the business grows. That way you no longer depend on customers to tell you something is wrong." },
+  { type: "p", text: "Certificates need monitoring too, as [TLS lifetimes keep shrinking](/blog/masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis)." },
   {
     type: "cta",
     title: "Want systems that are well monitored and maintained after launch?",
@@ -253,6 +254,7 @@ const zh: Block[] = [
   { type: "h2", text: "结语" },
   { type: "p", text: "监控不是为了避免所有故障,而是为了更早知道、更好理解、更从容地恢复。从用户视角出发的检查、有意义的告警、整齐的记录、诚实的沟通,以及从每次事件中学习的习惯,让系统随着时间越来越稳固。" },
   { type: "p", text: "从一旦宕机损失最大的部分开始做小,再随业务增长而扩展。这样你就不必再依赖顾客来告诉你出了问题。" },
+  { type: "p", text: "证书同样需要监控，因为 [TLS 有效期正在不断缩短](/blog/masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis)。" },
   {
     type: "cta",
     title: "想要上线后得到良好监控和维护的系统吗?",

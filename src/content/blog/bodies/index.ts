@@ -1,4 +1,9 @@
 import type { Block } from "@/config/blog";
+import { body as b_masa_berlaku_sertifikat_tls_makin_pendek_otomatisasi_ssl_website_bisnis } from "./masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis";
+import { body as b_end_of_support_windows_server_2016_rencana_migrasi_server_aplikasi_bisnis } from "./end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis";
+import { body as b_cbam_2027_untuk_eksportir_indonesia_data_emisi_produk_dari_erp } from "./cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp";
+import { body as b_perencanaan_stok_menjelang_imlek_dan_lebaran_2027_dengan_erp } from "./perencanaan-stok-menjelang-imlek-dan-lebaran-2027-dengan-erp";
+import { body as b_identitas_dan_hak_akses_ai_agent_di_aplikasi_bisnis } from "./identitas-dan-hak-akses-ai-agent-di-aplikasi-bisnis";
 import { body as b_eudr_untuk_eksportir_indonesia_geolokasi_uji_tuntas_dan_ketertelusuran } from "./eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran";
 import { body as b_end_of_life_php_8_2_dan_runtime_lain_rencana_upgrade_aplikasi_bisnis } from "./end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis";
 import { body as b_tutup_tahun_di_erp_stok_opname_penyesuaian_dan_saldo_awal_tahun_buku_baru } from "./tutup-tahun-di-erp-stok-opname-penyesuaian-dan-saldo-awal-tahun-buku-baru";
@@ -323,6 +328,11 @@ import { body as b_sales_and_operations_planning_sop_dengan_data_erp } from "./s
 import { body as b_sistem_manajemen_rental_dan_penyewaan_peralatan } from "./sistem-manajemen-rental-dan-penyewaan-peralatan";
 import { body as b_pemetaan_proses_bisnis_sebelum_membangun_software } from "./pemetaan-proses-bisnis-sebelum-membangun-software";
 export const bodies: Record<string, Block[]> = {
+  "masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis": b_masa_berlaku_sertifikat_tls_makin_pendek_otomatisasi_ssl_website_bisnis,
+  "end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis": b_end_of_support_windows_server_2016_rencana_migrasi_server_aplikasi_bisnis,
+  "cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp": b_cbam_2027_untuk_eksportir_indonesia_data_emisi_produk_dari_erp,
+  "perencanaan-stok-menjelang-imlek-dan-lebaran-2027-dengan-erp": b_perencanaan_stok_menjelang_imlek_dan_lebaran_2027_dengan_erp,
+  "identitas-dan-hak-akses-ai-agent-di-aplikasi-bisnis": b_identitas_dan_hak_akses_ai_agent_di_aplikasi_bisnis,
   "eudr-untuk-eksportir-indonesia-geolokasi-uji-tuntas-dan-ketertelusuran": b_eudr_untuk_eksportir_indonesia_geolokasi_uji_tuntas_dan_ketertelusuran,
   "end-of-life-php-8-2-dan-runtime-lain-rencana-upgrade-aplikasi-bisnis": b_end_of_life_php_8_2_dan_runtime_lain_rencana_upgrade_aplikasi_bisnis,
   "tutup-tahun-di-erp-stok-opname-penyesuaian-dan-saldo-awal-tahun-buku-baru": b_tutup_tahun_di_erp_stok_opname_penyesuaian_dan_saldo_awal_tahun_buku_baru,

@@ -118,6 +118,7 @@ const en: Block[] = [
   { type: "h2", text: "Conclusion" },
   { type: "p", text: "Managing secrets is a habit, not a product. Do not put secrets in code, store them in a place designed for it, separate them per environment and per service, limit who can see them, rotate periodically, and set up detection plus a written emergency procedure. Businesses that apply this discipline close one of the most common incident paths at a far smaller cost than the impact of a single leaked key." },
   { type: "p", text: "A key inventory also feeds [post-quantum cryptography preparation](/blog/kriptografi-pasca-kuantum-inventaris-dan-crypto-agility-untuk-aplikasi-bisnis)." },
+  { type: "p", text: "DNS API keys become critical once you adopt [automated TLS certificate renewal](/blog/masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis)." },
   {
     type: "cta",
     title: "Want your business applications and integrations built with secure credential management?",
@@ -245,6 +246,7 @@ const zh: Block[] = [
   { type: "h2", text: "结论" },
   { type: "p", text: "管理密钥是一种习惯，而不是一款产品。不要把密钥放进代码，存放在专门设计的地方，按环境和服务分离，限制谁能看到，定期轮换，并建立检测和书面应急流程。践行这种纪律的企业，以远低于一次密钥泄露影响的成本，堵住了最常见的事件路径之一。" },
   { type: "p", text: "密钥清单也是[后量子密码准备](/blog/kriptografi-pasca-kuantum-inventaris-dan-crypto-agility-untuk-aplikasi-bisnis)的基础。" },
+  { type: "p", text: "实施 [TLS 证书自动续期](/blog/masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis)后，DNS 接口密钥会变得十分关键。" },
   {
     type: "cta",
     title: "希望您的业务应用和集成以安全的凭据管理方式构建吗？",
