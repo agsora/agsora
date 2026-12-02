@@ -1,0 +1,39 @@
+name: ECS production
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecs-production-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container: node:24.23.0-bookworm
+    timeout-minutes: 20
+    steps:
+      - name: Fetch exact public repository commit
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          git init source
+          cd source
+          git remote add origin https://github.com/agsora/agsora.git
+          git fetch --depth=1 origin "$COMMIT_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Verify and build
+        working-directory: source
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm run build
+# ECS polls successful push runs of this workflow using the public GitHub API.
+# See deploy/poll-deploy.sh. Activation on ECS is a separate approval step.
+# There is no incoming SSH from GitHub and no production self-hosted runner.
