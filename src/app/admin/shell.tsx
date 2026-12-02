@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import {
   BarChart3,
   Briefcase,
+  Camera,
   CalendarDays,
   ClipboardList,
   ExternalLink,
@@ -69,6 +70,7 @@ const NAV = [
   { href: "/admin/finance", key: "finance", label: "Keuangan", icon: Wallet, group: "Keuangan", roles: ["owner"] },
   { href: "/admin/content", key: "content", label: "Kalender Konten", icon: CalendarDays, group: "Pemasaran", roles: ["owner"] },
   { href: "/admin/ads", key: "ads", label: "Analisa Iklan", icon: Megaphone, group: "Pemasaran", roles: ["owner"] },
+  { href: "/admin/instagram", key: "instagram", label: "Insight Instagram", icon: Camera, group: "Pemasaran", roles: ["owner"] },
   { href: "/admin/website", key: "website", label: "Atur Website", icon: Settings, group: "Pemasaran", roles: ["owner"] },
   { href: "/admin/agents", key: "agents", label: "Agen Sales", icon: Handshake, group: "Tim & pengaturan", roles: ["owner"] },
   { href: "/admin/recruitment", key: "recruitment", label: "Rekrutmen", icon: Briefcase, group: "Tim & pengaturan", roles: ["owner"] },
