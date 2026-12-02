@@ -17,7 +17,33 @@ chmod 600 "$backup/env.production.before"
 echo "DASHBOARD_CONFIG_BACKUP $backup"
 
 python3 - <<'PY'
-import getpass, json, os, pathlib, pwd, re
+import getpass, json, os, pathlib, pwd, re, warnings
+
+def read_dashboard_login():
+    # Buffered read/write mode requires seeking, which terminals cannot do.
+    # Separate handles work with a real controlling terminal, including SSH.
+    try:
+        tty_in = open('/dev/tty', 'r')
+        tty_out = open('/dev/tty', 'w')
+    except OSError:
+        raise RuntimeError('Open Workbench Shell with an interactive terminal and run again') from None
+    with tty_in, tty_out:
+        tty_out.write('\nUSERNAME DASHBOARD (Enter = owner): '); tty_out.flush()
+        username = tty_in.readline().strip().lower() or 'owner'
+        if not re.fullmatch(r'[a-z0-9._-]{3,40}', username):
+            raise RuntimeError('Username: 3-40 lowercase letters, digits, dot, underscore or dash')
+        tty_out.write('Password: minimum 16 characters, use letters/digits and _!@#%+.-\n'); tty_out.flush()
+        with warnings.catch_warnings():
+            # Fail instead of accepting a fallback that could echo a password.
+            warnings.simplefilter('error', getpass.GetPassWarning)
+            password = getpass.getpass('PASSWORD DASHBOARD (hidden): ', stream=tty_out)
+            confirm = getpass.getpass('REPEAT PASSWORD (hidden): ', stream=tty_out)
+        if password != confirm:
+            raise RuntimeError('Passwords do not match; environment has not been changed')
+        if not re.fullmatch(r'[A-Za-z0-9_!@#%+.\-]{16,128}', password):
+            raise RuntimeError('Password must contain 16-128 allowed characters; no spaces or $')
+    return username, password
+
 p = pathlib.Path('/var/www/agsora/apps/agsora/shared/.env.production')
 if p.is_symlink():
     raise RuntimeError('Unexpected environment symlink; inspect before updating')
@@ -26,22 +52,7 @@ existing = re.search(r'^ADMIN_PASSWORD\s*=\s*(.*)$', text, re.M)
 if existing and existing.group(1).strip().strip('"').strip("'"):
     print('EXISTING_ADMIN_PASSWORD_PRESERVED')
 else:
-    try:
-        tty = open('/dev/tty', 'r+')
-    except OSError:
-        raise RuntimeError('Open Workbench Shell with an interactive terminal and run again') from None
-    with tty:
-        tty.write('\nUSERNAME DASHBOARD (Enter = owner): '); tty.flush()
-        username = tty.readline().strip().lower() or 'owner'
-        if not re.fullmatch(r'[a-z0-9._-]{3,40}', username):
-            raise RuntimeError('Username: 3-40 lowercase letters, digits, dot, underscore or dash')
-        tty.write('Password: minimum 16 characters, use letters/digits and _!@#%+.-\n'); tty.flush()
-        password = getpass.getpass('PASSWORD DASHBOARD (hidden): ', stream=tty)
-        confirm = getpass.getpass('REPEAT PASSWORD (hidden): ', stream=tty)
-        if password != confirm:
-            raise RuntimeError('Passwords do not match; environment has not been changed')
-        if not re.fullmatch(r'[A-Za-z0-9_!@#%+.\-]{16,128}', password):
-            raise RuntimeError('Password must contain 16-128 allowed characters; no spaces or $')
+    username, password = read_dashboard_login()
     remaining = [line for line in text.splitlines() if not re.match(r'^ADMIN_(USERNAME|PASSWORD)\s*=', line)]
     content = '\n'.join(remaining).rstrip() + '\nADMIN_USERNAME=' + json.dumps(username) + '\nADMIN_PASSWORD=' + json.dumps(password) + '\n'
     temp = p.with_name('.env.production.dashboard-' + str(os.getpid()))

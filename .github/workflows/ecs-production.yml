@@ -37,3 +37,22 @@ jobs:
 # ECS polls successful push runs of this workflow using the public GitHub API.
 # See deploy/poll-deploy.sh. Activation on ECS is a separate approval step.
 # There is no incoming SSH from GitHub and no production self-hosted runner.
+
+  dashboard-terminal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Fetch exact public repository commit
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          git init source
+          cd source
+          git remote add origin https://github.com/agsora/agsora.git
+          git fetch --depth=1 origin "$COMMIT_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Verify dashboard terminal input without password echo
+        working-directory: source
+        run: |
+          bash -n deploy/root-publish-dashboard.sh
+          python3 deploy/test-dashboard-tty.py
