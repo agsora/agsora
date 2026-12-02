@@ -4,7 +4,7 @@ import { sbInsert, sbSelect } from "@/lib/supabase";
 import { privateFilesConfigured, readPrivateFile, writePrivateFile } from "./private-files.server";
 import { databaseConfigured } from "./database";
 
-/** Private ECS files; metadata and access relationships are stored in AGSORA. */
+/** Private ECS files; metadata and access relationships are stored in agsora_web. */
 export const MAX_UPLOAD = 4 * 1024 * 1024;
 const TYPES: Record<string, string> = { "application/pdf": "pdf", "image/png": "png", "image/jpeg": "jpg" };
 

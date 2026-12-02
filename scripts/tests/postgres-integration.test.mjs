@@ -5,11 +5,11 @@ import pg from 'pg';
 import { selectStatement, writeStatement } from '../../src/lib/database-query.ts';
 
 test('PostgreSQL 16 schema, restricted role, JSON, upserts and conditional billing', { skip: !process.env.PG_INTEGRATION }, async () => {
-  const admin = new pg.Client({ user: 'postgres', database: 'AGSORA' });
+  const admin = new pg.Client({ user: 'postgres', database: 'agsora_web' });
   await admin.connect();
-  await admin.query('CREATE ROLE agsora_web_owner NOLOGIN; CREATE ROLE agsora_web_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE; ALTER DATABASE "AGSORA" OWNER TO agsora_web_owner; ALTER SCHEMA public OWNER TO agsora_web_owner; SET ROLE agsora_web_owner');
+  await admin.query('CREATE ROLE agsora_web_owner NOLOGIN; CREATE ROLE agsora_web_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE; ALTER DATABASE agsora_web OWNER TO agsora_web_owner; ALTER SCHEMA public OWNER TO agsora_web_owner; SET ROLE agsora_web_owner');
   await admin.query(await readFile(new URL('../../deploy/postgres/schema.sql', import.meta.url), 'utf8'));
-  const client = new pg.Client({ user: 'agsora_web_app', database: 'AGSORA' });
+  const client = new pg.Client({ user: 'agsora_web_app', database: 'agsora_web' });
   await client.connect();
   const run = (q) => client.query(q.text, q.values);
   try {
@@ -30,7 +30,7 @@ test('PostgreSQL 16 schema, restricted role, JSON, upserts and conditional billi
     const quote = await run(writeStatement('quotes', 'POST', { client_name: 'Fixture', client_email: 'fixture@example.invalid', items: [] }));
     const subscription = await run(writeStatement('subscriptions', 'POST', { quote_id: quote.rows[0].id, label: 'Fixture', amount: 1000, period: 'monthly', next_bill: '2026-12-01' }));
     const id = subscription.rows[0].id;
-    const other = new pg.Client({ user: 'agsora_web_app', database: 'AGSORA' });
+    const other = new pg.Client({ user: 'agsora_web_app', database: 'agsora_web' });
     await other.connect();
     try {
       const q = writeStatement('subscriptions', 'PATCH', { next_bill: '2027-01-01' }, `id=eq.${id}&next_bill=eq.2026-12-01`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-way copy of the application tables from Supabase into an EMPTY AGSORA
+# One-way copy of the application tables from Supabase into an EMPTY agsora_web
 # database that already has schema.sql applied. The source is only read.
 # The target load is one transaction: it either fully succeeds or changes nothing.
 #
@@ -10,7 +10,7 @@ set -euo pipefail
 umask 077
 
 SRC_CONN=${SRC_CONN:-"host=aws-0-ap-southeast-1.pooler.supabase.com port=5432 dbname=postgres user=postgres.iyyegcbitbkyonhdvggg sslmode=verify-full sslrootcert=/root/supabase-ca.crt connect_timeout=10"}
-DST_PSQL=${DST_PSQL:-"sudo -u postgres psql -d AGSORA"}
+DST_PSQL=${DST_PSQL:-"sudo -u postgres psql -d agsora_web"}
 OUT=${OUT:-"${HOME}/agsora-cutover-$(date +%Y%m%dT%H%M%S)"}
 
 # Parents before children (foreign keys).
@@ -64,7 +64,7 @@ for t in $TABLES; do
   src_sql "COPY (SELECT $cols FROM public.$t) TO STDOUT" > "$OUT/$t.copy"
 done
 
-echo "4/5 Memuat ke AGSORA dalam satu transaksi"
+echo "4/5 Memuat ke agsora_web dalam satu transaksi"
 {
   echo "$SETTINGS"
   echo "BEGIN;"

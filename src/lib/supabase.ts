@@ -1,6 +1,6 @@
 import "server-only";
 
-/** Legacy helper API, backed exclusively by the local AGSORA PostgreSQL database. */
+/** Legacy helper API, backed exclusively by the local agsora_web PostgreSQL database. */
 import { databaseConfigured, databaseError, executeStatement } from "./database";
 import { selectStatement, writeStatement } from "./database-query";
 

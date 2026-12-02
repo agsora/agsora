@@ -19,10 +19,10 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_DB: AGSORA
+          POSTGRES_DB: agsora_web
           POSTGRES_HOST_AUTH_METHOD: trust
         options: >-
-          --health-cmd "pg_isready -U postgres -d AGSORA"
+          --health-cmd "pg_isready -U postgres -d agsora_web"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
@@ -40,7 +40,7 @@ jobs:
         working-directory: source
         env:
           PGHOST: postgres
-          PGDATABASE: AGSORA
+          PGDATABASE: agsora_web
           PGUSER: postgres
           PG_INTEGRATION: '1'
           NODE_ENV: test

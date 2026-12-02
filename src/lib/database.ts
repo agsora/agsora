@@ -14,7 +14,7 @@ export const databaseConfigured = () => Boolean(process.env.PGHOST && process.en
 const globalDb = globalThis as typeof globalThis & { agsoraPool?: pg.Pool };
 function pool(): pg.Pool {
   if (!databaseConfigured()) throw new Error("PostgreSQL connection is not configured");
-  if (process.env.PGDATABASE && process.env.PGDATABASE !== "AGSORA") throw new Error("Expected AGSORA database");
+  if (process.env.PGDATABASE && process.env.PGDATABASE !== "agsora_web") throw new Error("Expected agsora_web database");
   if (process.env.NODE_ENV === "production" && (!["127.0.0.1", "localhost", "/var/run/postgresql"].includes(process.env.PGHOST ?? "") || process.env.PGUSER !== "agsora_web_app")) throw new Error("Production requires the local application database role");
   if (!globalDb.agsoraPool) {
     globalDb.agsoraPool = new Pool({
