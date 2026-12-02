@@ -1,20 +1,16 @@
 import "server-only";
 
-/** Minimal Supabase REST helper (service key, server only) for the dashboard tables. */
-function config() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
-  return url && key ? { url, key } : null;
-}
+/** Legacy helper API, backed exclusively by the local AGSORA PostgreSQL database. */
+import { databaseConfigured, databaseError, executeStatement } from "./database";
+import { selectStatement, writeStatement } from "./database-query";
 
-export const supabaseConfigured = () => config() !== null;
+export const supabaseConfigured = databaseConfigured;
 
 /** GET rows; null when Supabase is not configured or the request fails. */
 export async function sbSelect<T>(table: string, query = ""): Promise<T[] | null> {
-  const db = config();
-  if (!db) return null;
-  const res = await fetch(`${db.url}/rest/v1/${table}?${query}`, { headers: { apikey: db.key }, cache: "no-store" });
-  return res.ok ? ((await res.json()) as T[]) : null;
+  if (!databaseConfigured()) return null;
+  try { return await executeStatement<T>(selectStatement(table, query)); }
+  catch (error) { databaseError("select", table, error); return null; }
 }
 
 /** INSERT / PATCH / DELETE; returns true on success. `prefer` e.g. "resolution=merge-duplicates". */
@@ -23,38 +19,24 @@ export async function sbWrite(
   method: "POST" | "PATCH" | "DELETE",
   body: unknown,
   query = "",
-  prefer = "return=minimal"
+  _prefer = "return=minimal"
 ): Promise<boolean> {
-  const db = config();
-  if (!db) return false;
-  const res = await fetch(`${db.url}/rest/v1/${table}${query ? `?${query}` : ""}`, {
-    method,
-    headers: { apikey: db.key, "Content-Type": "application/json", Prefer: prefer },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  return res.ok;
+  void _prefer;
+  if (!databaseConfigured()) return false;
+  try { await executeStatement(writeStatement(table, method, body, query)); return true; }
+  catch (error) { databaseError(method, table, error); return false; }
 }
 
 /** INSERT and return the created rows (null on failure). */
 export async function sbInsert<T>(table: string, body: unknown): Promise<T[] | null> {
-  const db = config();
-  if (!db) return null;
-  const res = await fetch(`${db.url}/rest/v1/${table}`, {
-    method: "POST",
-    headers: { apikey: db.key, "Content-Type": "application/json", Prefer: "return=representation" },
-    body: JSON.stringify(body),
-  });
-  return res.ok ? ((await res.json()) as T[]) : null;
+  if (!databaseConfigured()) return null;
+  try { return await executeStatement<T>(writeStatement(table, "POST", body)); }
+  catch (error) { databaseError("insert", table, error); return null; }
 }
 
 /** PATCH and return the updated rows, so callers can tell whether a conditional filter matched anything. */
 export async function sbUpdate<T>(table: string, body: unknown, query: string): Promise<T[] | null> {
-  const db = config();
-  if (!db) return null;
-  const res = await fetch(`${db.url}/rest/v1/${table}?${query}`, {
-    method: "PATCH",
-    headers: { apikey: db.key, "Content-Type": "application/json", Prefer: "return=representation" },
-    body: JSON.stringify(body),
-  });
-  return res.ok ? ((await res.json()) as T[]) : null;
+  if (!databaseConfigured()) return null;
+  try { return await executeStatement<T>(writeStatement(table, "PATCH", body, query)); }
+  catch (error) { databaseError("update", table, error); return null; }
 }

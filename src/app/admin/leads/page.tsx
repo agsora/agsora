@@ -57,8 +57,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
 
         {leads === null ? (
           <p className="sn-empty">
-            Tidak bisa memuat leads. Pastikan <code>SUPABASE_URL</code> dan <code>SUPABASE_SECRET_KEY</code> sudah diisi dan
-            semua migrasi di <code>supabase/migrations</code> sudah dijalankan.
+            Data belum dapat dimuat. Silakan coba kembali atau hubungi administrator.
           </p>
         ) : leads.length === 0 ? (
           <p className="sn-empty">Belum ada lead{active ? ` dengan status ${statusLabel[active].toLowerCase()}` : ""}.</p>

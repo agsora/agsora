@@ -1,4 +1,6 @@
 import type { BlogStat } from "@/lib/blog-analytics";
+import { databaseConfigured } from "@/lib/database";
+import { sbSelect } from "@/lib/supabase";
 
 /**
  * Public per-article view counts for the blog archive: how many times each
@@ -12,21 +14,13 @@ import type { BlogStat } from "@/lib/blog-analytics";
  */
 
 export async function GET() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
-  if (!url || !key) return Response.json({});
-
-  const res = await fetch(
-    `${url}/rest/v1/blog_view_stats?select=slug,total_opens,last_opened_at`,
-    { headers: { apikey: key }, cache: "no-store" }
-  );
-  if (!res.ok) {
-    console.error("blog-stats read failed", res.status, await res.text());
+  if (!databaseConfigured()) return Response.json({});
+  const rows = await sbSelect<{ slug: string; total_opens: number; last_opened_at: string }>("blog_view_stats", "select=slug,total_opens,last_opened_at");
+  if (!rows) {
+    console.error("blog-stats read failed");
     return Response.json({}, { status: 502 });
   }
 
-  const rows: { slug: string; total_opens: number; last_opened_at: string }[] =
-    await res.json();
   const stats: Record<string, BlogStat> = Object.fromEntries(
     rows.map((r) => [r.slug, { views: Number(r.total_opens), lastViewedAt: r.last_opened_at }])
   );

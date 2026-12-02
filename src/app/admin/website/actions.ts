@@ -21,7 +21,7 @@ async function put(key: string, value: unknown): Promise<SaveResult> {
     "on_conflict=key",
     "resolution=merge-duplicates,return=minimal"
   );
-  if (!ok) return { ok: false, message: "Gagal menyimpan. Pastikan migrasi site_content sudah dijalankan di Supabase." };
+  if (!ok) return { ok: false, message: "Gagal menyimpan konfigurasi website. Silakan coba kembali." };
   updateTag(SITE_CONTENT_TAG);
   revalidatePath("/", "layout");
   return { ok: true, message: "Tersimpan. Website sudah memakai data terbaru." };

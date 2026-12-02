@@ -2,13 +2,15 @@ import { isLocale } from "@/i18n/routing";
 import { channelOf, cleanAttribution } from "@/lib/attribution";
 import { pushOwner } from "@/lib/notify";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { databaseConfigured } from "@/lib/database";
+import { sbWrite } from "@/lib/supabase";
 
 /**
- * Stores a contact-form submission in Supabase (table `leads`) so no enquiry
+ * Stores a contact-form submission in PostgreSQL (table `leads`) so no enquiry
  * is lost when the visitor closes WhatsApp without sending. Optionally emails
  * the team through Resend when RESEND_API_KEY and LEAD_NOTIFY_EMAIL are set.
  *
- * Needs SUPABASE_URL and SUPABASE_SECRET_KEY; without them it does nothing.
+ * Requires the AGSORA PostgreSQL connection; unavailable storage returns 503.
  */
 
 const MAX = {
@@ -68,21 +70,9 @@ export async function POST(request: Request) {
     return new Response(null, { status: 400 });
   }
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
-  if (!url || !key) return new Response(null, { status: 204 });
-
-  const insert = (row: object) =>
-    fetch(`${url}/rest/v1/leads`, {
-      method: "POST",
-      headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify(row),
-    });
-  let res = await insert(attribution ? { ...lead, attribution } : lead);
-  // Before the attribution migration runs the column does not exist: never lose the lead over it.
-  if (!res.ok && attribution) res = await insert(lead);
-  if (!res.ok) {
-    console.error("lead insert failed", res.status);
+  if (!databaseConfigured()) return new Response(null, { status: 503 });
+  if (!(await sbWrite("leads", "POST", attribution ? { ...lead, attribution } : lead))) {
+    console.error("lead insert failed");
     return new Response(null, { status: 502 });
   }
 

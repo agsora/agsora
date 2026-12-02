@@ -6,6 +6,8 @@ import { pushOwner } from "@/lib/notify";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { getSiteData } from "@/lib/site-content";
 import { formatRupiah } from "@/lib/utils";
+import { databaseConfigured } from "@/lib/database";
+import { sbWrite } from "@/lib/supabase";
 
 export const maxDuration = 60;
 
@@ -41,8 +43,6 @@ const SAVE_LEAD: Anthropic.Beta.BetaTool = {
 type LeadInput = { name: string; phone: string; email: string; company: string; need: string; budget: string; summary: string };
 
 async function storeLead(input: LeadInput, locale: string, attribution: ReturnType<typeof cleanAttribution>, page: string) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
   const clip = (s: string, n: number) => String(s ?? "").trim().slice(0, n);
   const lead = {
     name: clip(input.name, 120) || "Pengunjung chat",
@@ -57,13 +57,8 @@ async function storeLead(input: LeadInput, locale: string, attribution: ReturnTy
     locale: ["id", "en", "zh"].includes(locale) ? locale : "id",
   };
   if (!lead.phone) return "Nomor WhatsApp belum ada.";
-  if (url && key) {
-    const insert = (row: object) =>
-      fetch(`${url}/rest/v1/leads`, { method: "POST", headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
-    let res = await insert(attribution ? { ...lead, attribution } : lead);
-    if (!res.ok && attribution) res = await insert(lead);
-    if (!res.ok) return "Gagal menyimpan.";
-  }
+  if (!databaseConfigured()) return "Penyimpanan belum tersedia.";
+  if (!(await sbWrite("leads", "POST", attribution ? { ...lead, attribution } : lead))) return "Gagal menyimpan.";
   await pushOwner(`Lead dari asisten AI: ${lead.name}${lead.company ? ` (${lead.company})` : ""}\nWA: ${lead.phone}\nKebutuhan: ${lead.need ?? "-"}\nSumber: ${channelOf(attribution)}\n\n${input.summary}`);
   return null;
 }
