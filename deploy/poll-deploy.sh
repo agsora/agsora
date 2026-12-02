@@ -20,6 +20,16 @@ head=$(git ls-remote https://github.com/agsora/agsora.git refs/heads/master | cu
 test "$sha" = "$head" || { echo 'Current master has not passed CI'; exit 0; }
 current=$(readlink -f "$base/current" || true)
 test "$current" != "$base/releases/$sha" || exit 0
-bash /var/www/agsora/ops/bin/deploy.sh "$sha"
+# A commit that failed to deploy is not retried: that would rebuild and restart every poll.
+# Delete shared/deploy.failed to try the same commit again.
+failed="$base/shared/deploy.failed"
+test "$(cat "$failed" 2>/dev/null)" != "$sha" || exit 0
+if ! bash /var/www/agsora/ops/bin/deploy.sh "$sha"; then
+  echo "$sha" > "$failed"
+  logger -p user.err -t agsora-deploy "deploy FAILED $sha" || true
+  echo "$(date +%FT%T) DEPLOY_FAILED $sha"
+  exit 1
+fi
+rm -f "$failed"
 # Proposed cron after approval: */5 * * * * /var/www/agsora/ops/bin/poll-deploy.sh
 # Append stdout/stderr to ops/logs/deploy.log and include it in log rotation.
