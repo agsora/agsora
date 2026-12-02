@@ -33,9 +33,19 @@ snapshot="/var/www/agsora/ops/snapshots/deploy-$(date +%Y%m%dT%H%M%S)"
 mkdir -p "$snapshot"
 test ! -f "$HOME/.pm2/dump.pm2" || cp -p "$HOME/.pm2/dump.pm2" "$snapshot/dump.pm2"
 printf '%s\n' "$old" > "$snapshot/previous-release"
+status() {
+  curl --silent --output /dev/null --max-time 5 -H 'Host: agsora.tech' -H 'X-Forwarded-Proto: https' -w '%{http_code}' "http://127.0.0.1:3000$1"
+}
+# True when the process PM2 runs was started from the given release directory.
+running_from() {
+  local pid
+  pid=$(pm2 pid agsora-web) || return
+  [ -n "$pid" ] && [ "$pid" != 0 ] && [ "$(readlink -f "/proc/$pid/cwd")" = "$1" ]
+}
 health() {
   for attempt in $(seq 1 30); do
-    if [ "$(curl --silent --output /dev/null --max-time 5 -H 'Host: agsora.tech' -H 'X-Forwarded-Proto: https' -w '%{http_code}' http://127.0.0.1:3000/)" = 200 ]; then return 0; fi
+    # /api/blog-stats reads the database, so a broken connection fails here too.
+    if running_from "$1" && [ "$(status /)" = 200 ] && [ "$(status /api/blog-stats)" = 200 ]; then return 0; fi
     sleep 2
   done
   return 1
@@ -43,11 +53,17 @@ health() {
 activate() {
   ln -s "$1" "$base/current.next" || return
   mv -Tf "$base/current.next" "$base/current" || return
-  AGSORA_RELEASE="$1" pm2 startOrRestart /var/www/agsora/ops/templates/ecosystem.config.cjs --only agsora-web --update-env
+  # PM2 keeps the old script and cwd on restart, so drop the process entry and start it again.
+  pm2 delete agsora-web >/dev/null 2>&1 || true
+  AGSORA_RELEASE="$1" pm2 start /var/www/agsora/ops/templates/ecosystem.config.cjs --only agsora-web
 }
-if ! activate "$release" || ! health; then
+if ! activate "$release" || ! health "$release"; then
   echo 'Health check failed; attempting application rollback'
-  if [ -n "$old" ] && [ -d "$old" ]; then activate "$old"; health; pm2 save; else pm2 stop agsora-web; fi
+  if [ -n "$old" ] && [ -d "$old" ] && activate "$old" && health "$old"; then
+    pm2 save; echo "ROLLED_BACK $old"
+  else
+    echo 'Rollback did not pass the health check; inspect the server now'
+  fi
   exit 1
 fi
 if [ -n "$old" ] && [ "$old" != "$release" ]; then
