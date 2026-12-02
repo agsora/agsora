@@ -8,10 +8,11 @@ import {
   monthGrid,
   type ContentItem,
 } from "@/lib/content";
+import { instagramCalendarPosts } from "@/lib/instagram";
 import { nowMs } from "@/lib/lead-status";
 import { sbSelect } from "@/lib/supabase";
 import { AdminShell, adminGate } from "../shell";
-import { addContent, deleteContent, updateContent } from "./actions";
+import { addContent, deleteContent, retryPublish, updateContent } from "./actions";
 
 const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 const DAYS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
@@ -32,6 +33,15 @@ function ItemFields({ item, today }: { item?: ContentItem; today: string }) {
       </select>
       <input name="pic" maxLength={120} className="sn-input" placeholder="PIC" defaultValue={item?.pic ?? ""} />
       <input name="link" maxLength={500} className="sn-input" placeholder="Link desain / postingan (https://…)" defaultValue={item?.link ?? ""} />
+      <input name="publish_time" type="time" className="sn-input" defaultValue={item?.publish_time?.slice(0, 5) ?? "11:00"} aria-label="Jam tayang (WIB)" />
+      <label className="sn-muted" style={{ gridColumn: "1 / -1" }}>
+        Gambar untuk Instagram (JPEG, maks 4 MB){item?.media_path ? " · sudah ada, pilih file untuk mengganti" : ""}
+        <input name="media" type="file" accept="image/jpeg" className="sn-input" />
+      </label>
+      <label style={{ gridColumn: "1 / -1", display: "flex", gap: "0.5rem", alignItems: "center" }}>
+        <input name="auto_publish" type="checkbox" defaultChecked={item?.auto_publish ?? false} />
+        Terbitkan otomatis ke Instagram pada tanggal dan jam tayang (WIB), setelah status Disetujui
+      </label>
       <textarea name="caption" rows={3} maxLength={4000} className="sn-input" placeholder="Caption / brief" defaultValue={item?.caption ?? ""} style={{ gridColumn: "1 / -1" }} />
     </div>
   );
@@ -52,6 +62,9 @@ export default async function ContentCalendarPage({ searchParams }: { searchPara
     "content_items",
     `select=*&publish_date=gte.${grid[0].date}&publish_date=lte.${grid[grid.length - 1].date}&order=publish_date.asc,id.asc&limit=1000`
   );
+
+  const ours = new Set((items ?? []).map((it) => it.ig_media_id));
+  const live = (await instagramCalendarPosts()).filter((p) => !ours.has(p.id));
 
   const shift = (delta: number) => {
     const d = new Date(Date.UTC(year, month - 1 + delta, 1));
@@ -114,6 +127,13 @@ export default async function ContentCalendarPage({ searchParams }: { searchPara
                     {it.channel.slice(0, 2)} · {it.title}
                   </a>
                 ))}
+                {live
+                  .filter((p) => p.day === cell.date)
+                  .map((p) => (
+                    <a key={p.id} href={p.permalink ?? "#"} target="_blank" rel="noopener noreferrer" className="sn-chip s-published" title={p.caption || "Posting Instagram"}>
+                      IG ✓ {p.caption || "Posting"}
+                    </a>
+                  ))}
               </div>
             ))}
           </div>
@@ -158,6 +178,25 @@ export default async function ContentCalendarPage({ searchParams }: { searchPara
                             <a className="sn-link" href={it.link} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8125rem" }}>
                               Buka link
                             </a>
+                          ) : null}
+                          {it.auto_publish ? (
+                            <div className="sn-muted" style={{ fontSize: "0.8125rem" }}>
+                              Otomatis {it.publish_time.slice(0, 5)} WIB
+                              {it.publish_state === "publishing" ? " · sedang diterbitkan" : ""}
+                              {it.publish_state === "published" ? " · sudah terbit" : ""}
+                              {!it.media_path ? " · belum ada gambar" : ""}
+                            </div>
+                          ) : null}
+                          {it.ig_permalink ? (
+                            <a className="sn-link" href={it.ig_permalink} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8125rem" }}>
+                              Lihat di Instagram
+                            </a>
+                          ) : null}
+                          {it.publish_state === "failed" ? (
+                            <form action={retryPublish} style={{ color: "var(--sn-danger)", fontSize: "0.8125rem" }}>
+                              <input type="hidden" name="id" value={it.id} />
+                              Gagal terbit: {it.publish_error} <button className="sn-btn sn-btn-sm">Coba lagi</button>
+                            </form>
                           ) : null}
                           <details className="sn-edit">
                             <summary>Ubah</summary>

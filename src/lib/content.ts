@@ -23,6 +23,13 @@ export type ContentItem = {
   pic: string | null;
   link: string | null;
   created_at: string;
+  auto_publish: boolean;
+  publish_time: string;
+  media_path: string | null;
+  ig_media_id: string | null;
+  ig_permalink: string | null;
+  publish_state: "publishing" | "published" | "failed" | null;
+  publish_error: string | null;
 };
 
 /** Weeks of a month as ISO dates, Monday first, padded with the neighbouring months' days. */

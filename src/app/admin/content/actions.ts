@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { isAdmin } from "@/lib/admin-auth";
 import { CONTENT_STATUSES, type ContentStatus } from "@/lib/content";
+import { privateFilesConfigured, writePrivateFile } from "@/lib/private-files.server";
 import { sbWrite } from "@/lib/supabase";
 
 const refresh = () => revalidatePath("/admin/content");
@@ -27,6 +28,37 @@ const link = (f: FormData) => {
   return v && /^https?:\/\//i.test(v) ? v : null;
 };
 
+/** Instagram only accepts JPEG. Returns the stored key, or null when no acceptable file was sent. */
+async function image(f: FormData): Promise<string | null> {
+  const file = f.get("media");
+  if (!(file instanceof File) || file.size === 0 || file.size > 4 * 1024 * 1024 || !privateFilesConfigured()) return null;
+  const data = new Uint8Array(await file.arrayBuffer());
+  if (data[0] !== 0xff || data[1] !== 0xd8 || data[2] !== 0xff) return null;
+  const path = `content/${crypto.randomUUID()}.jpg`;
+  await writePrivateFile(path, data);
+  return path;
+}
+
+/** Scheduling fields shared by add and update. */
+async function publishing(f: FormData) {
+  const time = String(f.get("publish_time") ?? "");
+  const media = await image(f);
+  return {
+    auto_publish: f.get("auto_publish") === "on",
+    publish_time: /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(time) ? time : "11:00",
+    ...(media ? { media_path: media } : {}),
+  };
+}
+
+/** Let a failed item be picked up again. The owner is told to check Instagram first. */
+export async function retryPublish(formData: FormData) {
+  if (!(await isAdmin())) return;
+  const itemId = id(formData);
+  if (!itemId) return;
+  await sbWrite("content_items", "PATCH", { publish_state: null, publish_error: null }, `id=eq.${itemId}&publish_state=eq.failed`);
+  refresh();
+}
+
 export async function addContent(formData: FormData) {
   if (!(await isAdmin())) return;
   const title = text(formData, "title", 200);
@@ -42,6 +74,7 @@ export async function addContent(formData: FormData) {
     status: status(formData),
     pic: text(formData, "pic", 120),
     link: link(formData),
+    ...(await publishing(formData)),
   });
   refresh();
 }
@@ -65,6 +98,7 @@ export async function updateContent(formData: FormData) {
       status: status(formData),
       pic: text(formData, "pic", 120),
       link: link(formData),
+      ...(await publishing(formData)),
     },
     `id=eq.${itemId}`
   );
