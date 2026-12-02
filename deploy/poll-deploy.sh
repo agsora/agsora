@@ -7,23 +7,25 @@ base=/var/www/agsora/apps/agsora
 test -f "$base/shared/auto-deploy.enabled" || exit 0
 exec 7>"$base/shared/poll.lock"
 flock -n 7 || exit 0
-payload=$(curl --fail --silent --show-error --max-time 20 \
-  -H 'Accept: application/vnd.github+json' \
-  'https://api.github.com/repos/agsora/agsora/actions/workflows/ecs-production.yml/runs?branch=master&status=success&event=push&per_page=1')
-sha=$(printf '%s' "$payload" | node -e '
-let s=""; process.stdin.on("data",x=>s+=x); process.stdin.on("end",()=>{
-  const r=JSON.parse(s).workflow_runs?.[0];
-  if(!r || r.event!=="push" || r.head_branch!=="master" || r.status!=="completed" || r.conclusion!=="success" || r.repository?.full_name!=="agsora/agsora" || !/^[a-f0-9]{40}$/.test(r.head_sha)) process.exit(1);
-  console.log(r.head_sha);
-});')
 head=$(git ls-remote https://github.com/agsora/agsora.git refs/heads/master | cut -f1)
-test "$sha" = "$head" || { echo 'Current master has not passed CI'; exit 0; }
+[[ "$head" =~ ^[a-f0-9]{40}$ ]] || { echo 'Could not read master'; exit 1; }
 current=$(readlink -f "$base/current" || true)
-test "$current" != "$base/releases/$sha" || exit 0
+test "$current" != "$base/releases/$head" || exit 0
+test "$(cat "$base/shared/deploy.failed" 2>/dev/null)" != "$head" || exit 0
+# Ask for this commit's check runs. GitHub's workflow run listings have missed merge commits.
+payload=$(curl --fail --silent --show-error --max-time 20   -H 'Accept: application/vnd.github+json'   "https://api.github.com/repos/agsora/agsora/commits/$head/check-runs?per_page=100")
+verdict=$(printf '%s' "$payload" | HEAD_SHA="$head" node -e '
+let s=""; process.stdin.on("data",x=>s+=x); process.stdin.on("end",()=>{
+  const required=["postgres-migration","verify","dashboard-terminal"];
+  const runs=(JSON.parse(s).check_runs??[]).filter(r=>r.app?.slug==="github-actions" && r.head_sha===process.env.HEAD_SHA);
+  const passed=required.every(n=>{const m=runs.filter(r=>r.name===n); return m.length>0 && m.every(r=>r.status==="completed" && r.conclusion==="success");});
+  console.log(passed?"passed":"waiting");
+});')
+test "$verdict" = passed || { echo "Waiting for CI on ${head:0:7}"; exit 0; }
+sha=$head
 # A commit that failed to deploy is not retried: that would rebuild and restart every poll.
 # Delete shared/deploy.failed to try the same commit again.
 failed="$base/shared/deploy.failed"
-test "$(cat "$failed" 2>/dev/null)" != "$sha" || exit 0
 if ! bash /var/www/agsora/ops/bin/deploy.sh "$sha"; then
   echo "$sha" > "$failed"
   logger -p user.err -t agsora-deploy "deploy FAILED $sha" || true
