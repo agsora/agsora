@@ -2,11 +2,13 @@ name: ECS production
 on:
   push:
     branches: [master]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ecs-production
+  group: ecs-production-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   verify:
