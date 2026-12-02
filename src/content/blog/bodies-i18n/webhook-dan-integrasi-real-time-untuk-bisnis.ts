@@ -109,6 +109,7 @@ const en: Block[] = [
   { type: "h2", text: "Closing" },
   { type: "p", text: "Webhooks and real time integration make business systems work as one: stock, orders, payments, and customer service tell one another without waiting for human hands. The benefit is felt in data accuracy and speed of reaction." },
   { type: "p", text: "But reliability is born of detail: tolerance for duplicate messages, checks for missed ones, security, and monitoring. When those details are attended to from the start, integration becomes a calm operational backbone, not a source of surprises." },
+  { type: "p", text: "Protect webhook receivers and senders with [rate limiting and API quotas](/blog/rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan)." },
   {
     type: "cta",
     title: "Is data between systems still moved manually or often out of sync?",
@@ -227,6 +228,7 @@ const zh: Block[] = [
   { type: "h2", text: "结语" },
   { type: "p", text: "Webhook 和实时集成使企业系统像一个整体一样工作：库存、订单、支付和客户服务彼此通知，而无需等待人工。好处体现在数据的准确性和反应的速度上。" },
   { type: "p", text: "但可靠性源于细节：对重复消息的容忍、对遗漏消息的检查、安全和监控。当这些细节从一开始就被关注，集成就成为平静的运营骨干，而不是惊喜的来源。" },
+  { type: "p", text: "请用 [API 速率限制与配额](/blog/rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan)保护 Webhook 的接收方和发送方。" },
   {
     type: "cta",
     title: "系统之间的数据仍然靠手工搬运，或经常不同步？",

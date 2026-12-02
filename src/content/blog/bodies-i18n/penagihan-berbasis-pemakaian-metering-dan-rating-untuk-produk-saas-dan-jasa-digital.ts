@@ -61,6 +61,7 @@ const en: Block[] = [
   { type: "h2", text: "A transition plan" },
   { type: "p", text: "Run metering in shadow mode for several periods: record and calculate without charging. Compare with the old price, find customers whose bills would jump, and prepare a transition period or plan options. Give notice as your contracts require. Once accuracy is proven and support staff can explain every bill line, switch billing on in stages." },
   { type: "p", text: "Start with one meter. One accurate unit that customers understand is far more useful than five meters argued over every month." },
+  { type: "p", text: "Usage quotas also need enforcing through [rate limiting and API quotas](/blog/rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan)." },
   { type: "cta", title: "Planning to bill by usage?",text: "Agsora helps design auditable metering, rating rules, usage portals, and billing integration.",href: "/services/custom-software",label: "Free consultation" },
 ];
 
@@ -125,6 +126,7 @@ const zh: Block[] = [
   { type: "h2", text: "过渡计划" },
   { type: "p", text: "先让计量以影子模式运行若干账期：只记录和计算，不收费。与旧价格比较，找出账单会大幅上涨的客户，准备过渡期或套餐选项，并按合同要求提前通知。当准确性得到验证、客服能解释账单每一行之后，再分阶段启用收费。" },
   { type: "p", text: "从一个计量项开始。一个准确且客户能理解的单位，远胜过每月都引发争论的五个计量项。" },
+  { type: "p", text: "用量配额同样需要通过 [API 速率限制与配额](/blog/rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan)来落实。" },
   { type: "cta", title: "打算按使用量收费吗？",text: "Agsora 帮助设计可审计的计量、计费规则、用量门户以及开票系统集成。",href: "/services/custom-software",label: "免费咨询" },
 ];
 

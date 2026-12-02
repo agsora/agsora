@@ -113,6 +113,7 @@ const en: Block[] = [
   { type: "h2", text: "Conclusion" },
   { type: "p", text: "A successful ERP is not simply one with complete features, but one whose data can be trusted. Master data is the foundation: if that foundation cracks, the building on top will keep having problems, however beautiful it looks. The time invested in structuring codes, rules, and data governance before launch pays back many times over through accurate reports and more confident decisions." },
   { type: "p", text: "If your business is considering ERP or wants to tidy up data that has piled up, start with master data. It is an unglamorous step, but it often makes the difference between a project that runs smoothly and one that drags on." },
+  { type: "p", text: "Clean counterparty data largely decides [tax invoice synchronisation with Coretax](/blog/coretax-dan-erp-merapikan-data-faktur-pajak-dan-rekonsiliasi-bulanan)." },
   {
     type: "cta",
     title: "Want to implement ERP with tidy data from the start?",
@@ -235,6 +236,7 @@ const zh: Block[] = [
   { type: "h2", text: "结语" },
   { type: "p", text: "成功的 ERP 不只是功能齐全,而是数据值得信赖。主数据是基础:基础一旦开裂,无论上面的建筑多么漂亮,都会不断出问题。在上线前投入时间来构建编码、规则和数据治理,会通过准确的报表和更有把握的决策得到多倍回报。" },
   { type: "p", text: "如果你的企业正在考虑 ERP,或想要整理已经堆积的数据,请从主数据开始。这一步并不光鲜,却常常是项目顺利推进与旷日持久之间的分水岭。" },
+  { type: "p", text: "整洁的交易对手数据在很大程度上决定了[税务发票与 Coretax 的同步](/blog/coretax-dan-erp-merapikan-data-faktur-pajak-dan-rekonsiliasi-bulanan)。" },
   {
     type: "cta",
     title: "想从一开始就用整洁的数据实施 ERP 吗?",

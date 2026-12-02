@@ -1,4 +1,9 @@
 import type { Block } from "@/config/blog";
+import { body as b_kontrol_crawler_ai_robots_txt_dan_llms_txt_untuk_website_bisnis } from "./kontrol-crawler-ai-robots-txt-dan-llms-txt-untuk-website-bisnis";
+import { body as b_kesiapan_lonjakan_trafik_promo_akhir_tahun_uji_beban_dan_kapasitas } from "./kesiapan-lonjakan-trafik-promo-akhir-tahun-uji-beban-dan-kapasitas";
+import { body as b_coretax_dan_erp_merapikan_data_faktur_pajak_dan_rekonsiliasi_bulanan } from "./coretax-dan-erp-merapikan-data-faktur-pajak-dan-rekonsiliasi-bulanan";
+import { body as b_rate_limiting_dan_kuota_api_melindungi_aplikasi_bisnis_dari_lonjakan_dan_penyalahgunaan } from "./rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan";
+import { body as b_dunning_dan_pemulihan_pembayaran_gagal_pada_langganan_saas_b2b } from "./dunning-dan-pemulihan-pembayaran-gagal-pada-langganan-saas-b2b";
 import { body as b_masa_berlaku_sertifikat_tls_makin_pendek_otomatisasi_ssl_website_bisnis } from "./masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis";
 import { body as b_end_of_support_windows_server_2016_rencana_migrasi_server_aplikasi_bisnis } from "./end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis";
 import { body as b_cbam_2027_untuk_eksportir_indonesia_data_emisi_produk_dari_erp } from "./cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp";
@@ -328,6 +333,11 @@ import { body as b_sales_and_operations_planning_sop_dengan_data_erp } from "./s
 import { body as b_sistem_manajemen_rental_dan_penyewaan_peralatan } from "./sistem-manajemen-rental-dan-penyewaan-peralatan";
 import { body as b_pemetaan_proses_bisnis_sebelum_membangun_software } from "./pemetaan-proses-bisnis-sebelum-membangun-software";
 export const bodies: Record<string, Block[]> = {
+  "kontrol-crawler-ai-robots-txt-dan-llms-txt-untuk-website-bisnis": b_kontrol_crawler_ai_robots_txt_dan_llms_txt_untuk_website_bisnis,
+  "kesiapan-lonjakan-trafik-promo-akhir-tahun-uji-beban-dan-kapasitas": b_kesiapan_lonjakan_trafik_promo_akhir_tahun_uji_beban_dan_kapasitas,
+  "coretax-dan-erp-merapikan-data-faktur-pajak-dan-rekonsiliasi-bulanan": b_coretax_dan_erp_merapikan_data_faktur_pajak_dan_rekonsiliasi_bulanan,
+  "rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan": b_rate_limiting_dan_kuota_api_melindungi_aplikasi_bisnis_dari_lonjakan_dan_penyalahgunaan,
+  "dunning-dan-pemulihan-pembayaran-gagal-pada-langganan-saas-b2b": b_dunning_dan_pemulihan_pembayaran_gagal_pada_langganan_saas_b2b,
   "masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis": b_masa_berlaku_sertifikat_tls_makin_pendek_otomatisasi_ssl_website_bisnis,
   "end-of-support-windows-server-2016-rencana-migrasi-server-aplikasi-bisnis": b_end_of_support_windows_server_2016_rencana_migrasi_server_aplikasi_bisnis,
   "cbam-2027-untuk-eksportir-indonesia-data-emisi-produk-dari-erp": b_cbam_2027_untuk_eksportir_indonesia_data_emisi_produk_dari_erp,

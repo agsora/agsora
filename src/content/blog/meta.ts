@@ -6,6 +6,96 @@ import type { PostMeta } from "@/config/blog";
  */
 export const meta: PostMeta[] = [
   {
+    slug: "kontrol-crawler-ai-robots-txt-dan-llms-txt-untuk-website-bisnis",
+    title: "Crawler AI, robots.txt, dan llms.txt untuk Website Bisnis",
+    excerpt: "Cara memilah crawler pelatihan, pencarian AI, dan agen pengguna, menulis robots.txt sesuai tujuan bisnis, membaca log, mengatur CDN, menilai llms.txt, dan rencana dua minggu.",
+    category: "Website & Digital",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    tags: ["website","seo","ai"],
+    seoTitles: { id: "Crawler AI, robots.txt, dan llms.txt", en: "AI Crawlers, robots.txt, and llms.txt", zh: "AI 爬虫、robots.txt 与 llms.txt" },
+    titleTranslations: {
+      en: "AI Crawlers, robots.txt, and llms.txt for Business Websites",
+      zh: "企业网站的 AI 爬虫、robots.txt 与 llms.txt",
+    },
+    excerptTranslations: {
+      en: "How to separate training, AI search, and user-triggered crawlers, write robots.txt for your goals, read logs, configure the CDN, judge llms.txt, and follow a two-week plan.",
+      zh: "如何区分训练爬虫、AI 搜索爬虫与用户代理，按业务目标编写 robots.txt，查看日志、配置 CDN、评估 llms.txt，并按两周计划落实。",
+    },
+  },
+  {
+    slug: "kesiapan-lonjakan-trafik-promo-akhir-tahun-uji-beban-dan-kapasitas",
+    title: "Kesiapan Lonjakan Trafik Promo Akhir Tahun: Uji Beban",
+    excerpt: "Menyiapkan website dan toko online menghadapi promo 12.12 dan akhir tahun: target puncak, titik lemah, uji beban, cache, antrean, degradasi anggun, dan ruang komando.",
+    category: "Website & Digital",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    tags: ["ecommerce","infrastruktur","operasional"],
+    seoTitles: { id: "Lonjakan Trafik Promo Akhir Tahun", en: "Year-End Promotion Traffic Readiness", zh: "年底促销流量高峰准备" },
+    titleTranslations: {
+      en: "Year-End Promotion Traffic Spikes: Load Testing and Capacity",
+      zh: "年底促销流量高峰：压力测试与容量准备",
+    },
+    excerptTranslations: {
+      en: "Prepare a website and online shop for 12.12 and year-end promotions: peak targets, weak points, load tests, caching, queues, graceful degradation, and a command room.",
+      zh: "为网站和网店迎接双十二与年底促销做准备：峰值目标、薄弱环节、压力测试、缓存、队列、优雅降级与指挥室。",
+    },
+  },
+  {
+    slug: "coretax-dan-erp-merapikan-data-faktur-pajak-dan-rekonsiliasi-bulanan",
+    title: "Coretax dan ERP: Data Faktur Pajak dan Rekonsiliasi Bulanan",
+    excerpt: "Merapikan data lawan transaksi, pemetaan perlakuan pajak, alur faktur, retur, pajak masukan, dan rekonsiliasi bulanan di ERP agar sinkron dengan Coretax.",
+    category: "ERP & Operasional",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    tags: ["keuangan","pelaporan","integrasi"],
+    seoTitles: { id: "Coretax dan ERP untuk Faktur Pajak", en: "Coretax and ERP: Tax Invoice Data", zh: "Coretax 与 ERP 税务发票数据" },
+    titleTranslations: {
+      en: "Coretax and ERP: Tax Invoice Data and Monthly Reconciliation",
+      zh: "Coretax 与 ERP：税务发票数据与月度对账",
+    },
+    excerptTranslations: {
+      en: "Tidy counterparty data, tax-treatment mapping, invoice flow, returns, input tax, and monthly reconciliation in the ERP so it stays in sync with Coretax.",
+      zh: "在 ERP 中整理交易对手数据、税务处理映射、发票流程、退货、进项税和月度对账，使其与 Coretax 保持同步。",
+    },
+  },
+  {
+    slug: "rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan",
+    title: "Rate Limiting dan Kuota API untuk Aplikasi Bisnis",
+    excerpt: "Beda rate limit, kuota, dan batas konkurensi; kunci pembatas, algoritma, batas berbasis biaya, respons 429, backoff, titik akhir sensitif, paket layanan, dan pemantauan.",
+    category: "Teknologi",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    tags: ["api","keamanan","infrastruktur"],
+    seoTitles: { id: "Rate Limiting dan Kuota API", en: "Rate Limiting and API Quotas", zh: "API 速率限制与配额" },
+    titleTranslations: {
+      en: "Rate Limiting and API Quotas for Business Applications",
+      zh: "业务应用的 API 速率限制与配额",
+    },
+    excerptTranslations: {
+      en: "Rate limits, quotas, and concurrency limits compared; limiter keys, algorithms, cost-based limits, 429 responses, backoff, sensitive endpoints, plans, and monitoring.",
+      zh: "比较速率限制、配额与并发限制；限制键、算法、基于成本的限制、429 响应、退避、敏感接口、套餐与监控。",
+    },
+  },
+  {
+    slug: "dunning-dan-pemulihan-pembayaran-gagal-pada-langganan-saas-b2b",
+    title: "Dunning dan Pemulihan Pembayaran Gagal pada Langganan SaaS B2B",
+    excerpt: "Mengurangi churn tidak sukarela: penyebab gagal bayar, pra-dunning, jadwal percobaan ulang, urutan pesan, masa tenggang, halaman pembaruan, kasus B2B, dan metrik.",
+    category: "Strategi Bisnis",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    tags: ["saas","pembayaran","pelanggan"],
+    seoTitles: { id: "Dunning untuk Langganan SaaS", en: "Dunning for SaaS Subscriptions", zh: "SaaS 订阅催款与付款挽回" },
+    titleTranslations: {
+      en: "Dunning and Failed Payment Recovery for B2B SaaS Subscriptions",
+      zh: "B2B SaaS 订阅的催款与付款失败挽回",
+    },
+    excerptTranslations: {
+      en: "Reduce involuntary churn: payment failure causes, pre-dunning, retry schedules, message sequences, grace periods, update pages, B2B cases, and metrics.",
+      zh: "减少非自愿流失：付款失败原因、催款前期、重试计划、消息序列、宽限期、更新页面、B2B 场景与指标。",
+    },
+  },
+  {
     slug: "masa-berlaku-sertifikat-tls-makin-pendek-otomatisasi-ssl-website-bisnis",
     title: "Sertifikat TLS 100 Hari: Otomatisasi SSL untuk Website Bisnis",
     excerpt: "Jadwal pemendekan masa berlaku sertifikat TLS hingga 47 hari, tenggat 15 Maret 2027, inventaris, ACME, validasi domain, pemantauan, risiko pinning, dan rencana kerja.",
@@ -209,7 +299,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara mengukur visibilitas dan prospek dari pencarian berbasis AI: laporan AI generatif di Search Console, kanal rujukan asisten AI, log perayap, uji pertanyaan pembeli, atribusi ke CRM, dan laporan satu halaman.",
     category: "Website & Digital",
     publishedAt: "2026-11-27",
-    updatedAt: "2026-11-27",
+    updatedAt: "2026-12-02",
     tags: ["seo","website","sales"],
     seoTitles: { id: "Mengukur Prospek dari AI Search", en: "Measuring AI Search Leads for B2B", zh: "如何衡量 AI 搜索带来的线索" },
     titleTranslations: {
@@ -263,7 +353,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara menjalankan code freeze akhir tahun: cakupan pembekuan, jendela waktu, daftar periksa, pengecualian, feature flag, tambalan keamanan, jadwal siaga, pemantauan, insiden, dan pembukaan kembali.",
     category: "Teknologi",
     publishedAt: "2026-11-27",
-    updatedAt: "2026-11-27",
+    updatedAt: "2026-12-02",
     tags: ["implementasi","infrastruktur","ecommerce"],
     seoTitles: { id: "Code Freeze Akhir Tahun untuk Bisnis", en: "Year-End Code Freeze Guide", zh: "年终代码冻结实务指南" },
     titleTranslations: {
@@ -333,7 +423,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara membangun usage-based billing: memilih satuan, memisahkan metering, rating, dan penagihan, mencegah peristiwa ganda, rekonsiliasi, transparansi pelanggan, menjaga margin, integrasi keuangan, dan masa peralihan.",
     category: "Teknologi",
     publishedAt: "2026-11-26",
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-02",
     tags: ["saas","pembayaran","api"],
     titleTranslations: {
       en: "Usage-Based Billing: Metering and Rating for SaaS and Digital Services",
@@ -420,7 +510,7 @@ export const meta: PostMeta[] = [
     excerpt: "Cara membangun fungsi customer success untuk bisnis langganan dan layanan berulang: onboarding, sinyal kesehatan pelanggan, health score yang jujur, ritme pertemuan, penanganan risiko churn, peluang perluasan, dan batas dari angka yang terlalu dipercaya.",
     category: "Penjualan & CRM",
     publishedAt: "2026-11-25",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-02",
     tags: ["crm","pelanggan","saas"],
     titleTranslations: {
       en: "Customer Success and B2B Customer Health Scores for Subscription Businesses",
@@ -1703,7 +1793,7 @@ export const meta: PostMeta[] = [
     excerpt: "Panduan caching berlapis untuk website dan aplikasi bisnis: cache browser, CDN, cache halaman, cache data, invalidasi, header HTTP, risiko data usang, dan cara mengukur dampaknya.",
     category: "Website & Digital",
     publishedAt: "2026-11-03",
-    updatedAt: "2026-11-11",
+    updatedAt: "2026-12-02",
     tags: ["website","infrastruktur","seo"],
     titleTranslations: {
       en: "Caching and CDNs: Speeding Up Business Websites and Apps Without Adding Servers",
@@ -3472,7 +3562,7 @@ export const meta: PostMeta[] = [
     excerpt: "Bagaimana ERP membantu menerbitkan faktur elektronik yang rapi dan menjaga kepatuhan: data induk, alur terhubung dari pesanan ke faktur, penomoran dan jejak audit, rekonsiliasi pembayaran, pembelian, dan menghadapi perubahan aturan.",
     category: "ERP & Operasional",
     publishedAt: "2026-10-11",
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-02",
     tags: ["erp","keuangan","otomasi","pelaporan"],
     titleTranslations: {
       en: "Electronic Invoicing and Tax Compliance with ERP: Tidying the Flow from Order to Reporting",
@@ -3625,7 +3715,7 @@ export const meta: PostMeta[] = [
     excerpt: "Penjelasan webhook dengan bahasa sederhana: bedanya dengan polling, contoh kejadian yang cocok, pesan terlewat dan ganda, urutan kejadian, keamanan, pemantauan, kapan memakai penghubung siap pakai, serta dokumentasi dan kepemilikan integrasi.",
     category: "Teknologi",
     publishedAt: "2026-10-10",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-12-02",
     tags: ["api","integrasi","otomasi","ecommerce"],
     titleTranslations: {
       en: "Webhooks and Real Time Integration for Business: Letting Systems Tell Each Other Without Human Hands",
@@ -3829,7 +3919,7 @@ export const meta: PostMeta[] = [
     excerpt: "Langganan mengubah cara menagih, mencatat, dan melayani. Kecocokan model, rancangan paket dan harga, mesin tagihan berulang, pembayaran gagal, pembatalan yang jujur, pencatatan pendapatan, dan ukuran retensi.",
     category: "Strategi Bisnis",
     publishedAt: "2026-10-09",
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-02",
     tags: ["pembayaran","pelanggan","saas","keuangan","ecommerce"],
     titleTranslations: {
       en: "The Subscription Business Model and Recurring Billing: More Predictable Revenue and How to Manage It",
@@ -4084,7 +4174,7 @@ export const meta: PostMeta[] = [
     excerpt: "Menerima pembayaran online bukan sekadar memasang tombol bayar. Cara memilih payment gateway, metode pembayaran, alur status transaksi, rekonsiliasi, hingga keamanan dan penanganan refund.",
     category: "Teknologi",
     publishedAt: "2026-10-07",
-    updatedAt: "2026-10-29",
+    updatedAt: "2026-12-02",
     tags: ["pembayaran","ecommerce","integrasi"],
     titleTranslations: {
       en: "Payment Gateway Integration for Websites and Apps: A Guide for Business Owners",
@@ -4101,7 +4191,7 @@ export const meta: PostMeta[] = [
     excerpt: "ERP secanggih apa pun akan menghasilkan laporan yang salah jika data induknya berantakan. Cara menyusun kode barang, data pelanggan dan pemasok, aturan penamaan, serta tata kelola agar data tetap bersih.",
     category: "ERP & Operasional",
     publishedAt: "2026-10-07",
-    updatedAt: "2026-10-28",
+    updatedAt: "2026-12-02",
     tags: ["erp","data","migrasi-data"],
     titleTranslations: {
       en: "ERP Master Data: The Often Underrated Foundation of Item Codes, Customers, and Suppliers",
@@ -4921,7 +5011,7 @@ export const meta: PostMeta[] = [
     excerpt: "SEO bukan trik untuk mengelabui mesin pencari. Untuk website perusahaan, dasarnya adalah halaman yang jelas, cepat, dan menjawab pertanyaan calon klien.",
     category: "Website & Digital",
     publishedAt: "2026-08-05",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-02",
     tags: [
       "seo",
       "website"
@@ -5027,7 +5117,7 @@ export const meta: PostMeta[] = [
     excerpt: "API sering disebut dalam diskusi soal software, tapi jarang dijelaskan. Singkatnya: API adalah cara dua sistem saling bertukar data tanpa perlu diketik ulang manusia.",
     category: "Teknologi",
     publishedAt: "2026-07-20",
-    updatedAt: "2026-10-25",
+    updatedAt: "2026-12-02",
     tags: [
       "api",
       "integrasi"
@@ -5039,7 +5129,7 @@ export const meta: PostMeta[] = [
     excerpt: "Website yang lambat kehilangan pengunjung sebelum mereka sempat membaca penawaran. Kecepatan juga termasuk hal yang diperhatikan mesin pencari.",
     category: "Website & Digital",
     publishedAt: "2026-07-18",
-    updatedAt: "2026-10-23",
+    updatedAt: "2026-12-02",
     tags: [
       "website",
       "seo"

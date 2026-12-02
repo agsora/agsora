@@ -135,6 +135,7 @@ export const body: Block[] = [
   { type: "h2", text: "Penutup" },
   { type: "p", text: "Payment gateway adalah salah satu komponen terpenting dalam bisnis online, karena di sinilah minat pelanggan berubah menjadi uang. Integrasi yang dirancang dengan baik membuat pembayaran terasa mulus bagi pelanggan, status pesanan tetap akurat, dan keuangan tertata. Integrasi yang asal-asalan menimbulkan pesanan yang salah status, selisih dana yang sulit dilacak, dan pelanggan yang kehilangan kepercayaan." },
   { type: "p", text: "Kabar baiknya, Anda tidak harus menguasai semua detail teknis. Cukup pahami prinsipnya, ajukan pertanyaan yang tepat, dan pastikan tim atau vendor Anda menjawabnya dengan jelas. Mulailah dari metode yang paling dipakai pelanggan, bangun alur yang andal, dan perluas seiring bisnis Anda tumbuh." },
+  { type: "p", text: "Untuk tagihan berulang, lihat juga [dunning dan pemulihan pembayaran gagal](/blog/dunning-dan-pemulihan-pembayaran-gagal-pada-langganan-saas-b2b)." },
   {
     type: "cta",
     title: "Butuh website atau aplikasi dengan pembayaran online yang andal?",

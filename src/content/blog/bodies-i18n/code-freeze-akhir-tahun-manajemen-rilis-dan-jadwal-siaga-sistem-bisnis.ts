@@ -58,6 +58,7 @@ const en: Block[] = [
   { type: "p", text: "Two to three weeks before the break: list final changes, load test, and check expiry dates. One week before: last release, recovery drill, confirm the roster. During the freeze: a brief daily check, approved exceptions only, and handover notes between people on duty. First week afterwards: verify, release the queue gradually, and review. Adjust the spacing to your release speed and business risk." },
   { type: "h2", text: "When a vendor runs the system" },
   { type: "p", text: "Ask for their freeze schedule, holiday support scope, escalation route, and written response times. Make sure your company still holds access to the domain, hosting, repository, and backups. Agree who may decide to take a service offline or revert. Ongoing care of this kind is discussed in [application maintenance after launch](/blog/pemeliharaan-aplikasi-setelah-peluncuran)." },
+  { type: "p", text: "Pair the code freeze with [load testing and promotion traffic readiness](/blog/kesiapan-lonjakan-trafik-promo-akhir-tahun-uji-beban-dan-kapasitas)." },
   { type: "cta", title: "Want calm systems through the long holiday?",text: "Agsora helps prepare release checklists, monitoring, emergency procedures, and maintenance support for your business applications.",href: "/services/custom-software",label: "Free consultation" },
 ];
 
@@ -119,6 +120,7 @@ const zh: Block[] = [
   { type: "p", text: "假期前两到三周：列出最后变更、做压力测试、检查到期项。前一周：最后发布、恢复演练、确认值班表。冻结期间：每日简短检查，仅处理获批例外，值班人员之间做交接记录。结束后第一周：验证、逐步发布积压并复盘。间隔可按发布速度和业务风险调整。" },
   { type: "h2", text: "当系统由供应商运维时" },
   { type: "p", text: "索取其冻结时间表、假期支持范围、升级路径和书面响应时间。确保公司仍掌握域名、托管、代码仓库和备份的访问权。约定谁有权决定下线服务或回退版本。这类持续维护见[上线后的应用维护](/blog/pemeliharaan-aplikasi-setelah-peluncuran)。" },
+  { type: "p", text: "请把代码冻结与[压力测试和促销流量高峰准备](/blog/kesiapan-lonjakan-trafik-promo-akhir-tahun-uji-beban-dan-kapasitas)结合起来。" },
   { type: "cta", title: "希望长假期间系统平稳无忧？",text: "Agsora 可协助准备发布检查清单、监控、紧急流程以及业务应用维护支持。",href: "/services/custom-software",label: "免费咨询" },
 ];
 

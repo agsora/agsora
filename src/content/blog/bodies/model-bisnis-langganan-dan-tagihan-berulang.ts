@@ -122,6 +122,7 @@ export const body: Block[] = [
   { type: "p", text: "Tagihan bulanan dan paket pertemuan untuk siswa dibahas di [sistem lembaga kursus dan bimbel](/blog/sistem-lembaga-kursus-dan-bimbel-pendaftaran-jadwal-kelas-dan-tagihan-spp)." },
   { type: "p", text: "Setelah langganan berjalan, pertahankan pelanggan lewat [customer success dan health score pelanggan B2B](/blog/customer-success-dan-health-score-pelanggan-b2b-untuk-bisnis-langganan)." },
   { type: "p", text: "Bila tagihan mengikuti volume, pelajari [metering dan rating untuk penagihan berbasis pemakaian](/blog/penagihan-berbasis-pemakaian-metering-dan-rating-untuk-produk-saas-dan-jasa-digital)." },
+  { type: "p", text: "Pendapatan berulang rawan bocor, jadi siapkan [dunning dan pemulihan pembayaran gagal](/blog/dunning-dan-pemulihan-pembayaran-gagal-pada-langganan-saas-b2b)." },
   {
     type: "cta",
     title: "Ingin menambahkan langganan dan tagihan berulang ke bisnis Anda?",

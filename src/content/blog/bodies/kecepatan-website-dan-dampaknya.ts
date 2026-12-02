@@ -169,6 +169,7 @@ export const body: Block[] = [
     type: "p",
     text: "Kecepatan website bukan sekadar metrik teknis untuk pengembang, melainkan faktor yang langsung memengaruhi apakah calon klien akan bertahan cukup lama untuk mengenal penawaran Anda atau pergi begitu saja ke kompetitor. Investasi kecil dalam mengoptimalkan kecepatan sering memberi dampak yang jauh lebih besar dibanding investasi desain yang mahal tapi lambat diakses.",
   },
+  { type: "p", text: "Menjelang musim promo, uji juga ketahanan website lewat [kesiapan lonjakan trafik dan uji beban](/blog/kesiapan-lonjakan-trafik-promo-akhir-tahun-uji-beban-dan-kapasitas)." },
   {
     type: "cta",
     title: "Website Anda terasa lambat, terutama di ponsel?",

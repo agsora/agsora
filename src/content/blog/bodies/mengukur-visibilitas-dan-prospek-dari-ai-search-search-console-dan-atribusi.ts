@@ -54,5 +54,6 @@ export const body: Block[] = [
   { type: "p", text: "Contoh lain: sebuah asisten AI menyebut perusahaan Anda hanya melayani satu kota. Telusuri sumbernya, perbaiki halaman profil, direktori usaha, dan data terstruktur yang usang, lalu uji ulang pada bulan berikutnya. Koreksi tidak selalu langsung terlihat." },
   { type: "h2", text: "Rencana 30 hari" },
   { type: "p", text: "Minggu 1: verifikasi Search Console, kelompokkan halaman, dan catat garis dasar. Minggu 2: atur kelompok kanal rujukan AI serta pertanyaan sumber pada formulir. Minggu 3: susun daftar pertanyaan pembeli dan lakukan uji pertama. Minggu 4: sajikan laporan satu halaman dan pilih tiga halaman untuk diperbaiki. Ulangi bulanan dengan metode yang sama agar perbandingannya adil." },
+  { type: "p", text: "Visibilitas di AI search juga bergantung pada [aturan akses crawler AI](/blog/kontrol-crawler-ai-robots-txt-dan-llms-txt-untuk-website-bisnis)." },
   { type: "cta", title: "Ingin tahu apakah website Anda benar-benar mendatangkan prospek?",text: "Agsora membantu merancang pengukuran dari pencarian dan AI sampai CRM, lalu memperbaiki halaman yang paling berdampak.",href: "/services/website",label: "Konsultasi gratis" },
 ];

@@ -55,6 +55,7 @@ const en: Block[] = [
   { type: "ul", items: ["Treating customer success as the same as support or renewal collection.","Building a complicated health score before there is data and without testing it.","Contacting customers only at renewal time.","Not recording the outcomes promised during the sale, so the team does not know what to achieve.","Ignoring sponsor changes on the customer side.","Not recording honest reasons why customers leave.","Making one metric the sole target.","Promising that a system can predict churn with certainty."] },
   { type: "h2", text: "A 60-day plan" },
   { type: "ul", items: ["Days 1 to 15: define the outcomes customers seek, list recurring customers by value, and tidy contact data and contract dates in the CRM.","Days 16 to 30: choose five to seven health signals, build a monthly checklist, and fill it in for the top customers.","Days 31 to 45: schedule regular meetings and outcome reviews for strategic customers, and set up risk triggers and a recovery process.","Days 46 to 60: compare scores with real outcomes, refine the signals, and set a renewal process that starts well before the end date."] },
+  { type: "p", text: "Separate voluntary churn from churn caused by [recoverable payment failures](/blog/dunning-dan-pemulihan-pembayaran-gagal-pada-langganan-saas-b2b)." },
   { type: "cta", title: "Want to track customer health and renewals in an orderly way?",text: "AG·SORA helps build the CRM, customer portal, and retention dashboards that record signals, contracts, and follow-ups for your customers. Tell us about your service model and we will help design the first steps.",href: "/services/crm",label: "Free consultation" },
 ];
 
@@ -113,6 +114,7 @@ const zh: Block[] = [
   { type: "ul", items: ["把客户成功等同于客服或催收续约。","在没有数据且不加检验的情况下构建复杂的健康评分。","只在续约时才联系客户。","没有记录销售时承诺的成果，导致团队不知道要达成什么。","忽视客户方发起人的更换。","没有诚实地记录客户离开的原因。","把某个指标当作唯一目标。","承诺系统能确定地预测流失。"] },
   { type: "h2", text: "60 天计划" },
   { type: "ul", items: ["第 1 到 15 天：定义客户追求的成果，按价值列出经常性客户，并整理 CRM 中的联系数据和合同日期。","第 16 到 30 天：选择五到七个健康信号，建立月度清单，并为头部客户填写。","第 31 到 45 天：为战略客户安排定期会议和成果回顾，并设置风险触发条件和挽回流程。","第 46 到 60 天：把评分与真实结果对比，完善信号，并确定一个远在到期日之前就开始的续约流程。"] },
+  { type: "p", text: "请把自愿流失与由[可挽回的付款失败](/blog/dunning-dan-pemulihan-pembayaran-gagal-pada-langganan-saas-b2b)造成的流失区分开。" },
   { type: "cta", title: "想有条理地跟踪客户健康与续约？",text: "AG·SORA 协助搭建 CRM、客户门户和留存仪表板，记录您客户的信号、合同与跟进。告诉我们您的服务模式，我们帮您设计第一步。",href: "/services/crm",label: "免费咨询" },
 ];
 

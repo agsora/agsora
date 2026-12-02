@@ -156,6 +156,7 @@ export const body: Block[] = [
     type: "p",
     text: "API bukan sekadar istilah teknis yang menakutkan, melainkan konsep sederhana yang menentukan seberapa lancar sistem-sistem bisnis Anda bisa saling berbicara. Dengan memahami dasarnya, Anda bisa bertanya hal yang tepat kepada vendor dan mengambil keputusan yang membuat data bisnis Anda mengalir lancar, bukan terkunci dan terpisah-pisah.",
   },
+  { type: "p", text: "Setelah API dibuka ke mitra, pikirkan [pembatasan laju dan kuota](/blog/rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan)." },
   {
     type: "cta",
     title: "Sistem Anda masih terpisah-pisah dan butuh input manual?",

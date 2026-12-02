@@ -54,6 +54,7 @@ const en: Block[] = [
   { type: "p", text: "Another example: an AI assistant says your company serves only one city. Trace the source, fix the profile page, business directories, and outdated structured data, then retest next month. Corrections are not always visible immediately." },
   { type: "h2", text: "A 30-day plan" },
   { type: "p", text: "Week 1: verify Search Console, group pages, and record the baseline. Week 2: set up AI referral channel groups and a source question on forms. Week 3: compile buyer questions and run the first test. Week 4: present the one-page report and choose three pages to improve. Repeat monthly with the same method so comparisons are fair." },
+  { type: "p", text: "Visibility in AI search also depends on your [AI crawler access rules](/blog/kontrol-crawler-ai-robots-txt-dan-llms-txt-untuk-website-bisnis)." },
   { type: "cta", title: "Want to know whether your website really brings leads?",text: "Agsora helps design measurement from search and AI through to CRM, then improves the pages with the greatest impact.",href: "/services/website",label: "Free consultation" },
 ];
 
@@ -111,6 +112,7 @@ const zh: Block[] = [
   { type: "p", text: "另一例：某 AI 助手称您的公司只服务一个城市。应追查来源，修正公司简介页、企业目录和过期的结构化数据，下月复测。修正不一定立即显现。" },
   { type: "h2", text: "30 天计划" },
   { type: "p", text: "第 1 周：验证 Search Console、页面分组并记录基线。第 2 周：设置 AI 引荐渠道分组并在表单中增加来源问题。第 3 周：整理买家问题并完成首次测试。第 4 周：提交一页报告并选出三个待改进页面。每月用相同方法重复，使比较公平。" },
+  { type: "p", text: "AI 搜索中的曝光也取决于您的 [AI 爬虫访问规则](/blog/kontrol-crawler-ai-robots-txt-dan-llms-txt-untuk-website-bisnis)。" },
   { type: "cta", title: "想知道网站是否真的带来了线索？",text: "Agsora 可协助设计从搜索和 AI 到 CRM 的衡量体系，并优化影响最大的页面。",href: "/services/website",label: "免费咨询" },
 ];
 

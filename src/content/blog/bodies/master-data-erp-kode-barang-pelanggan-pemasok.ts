@@ -113,6 +113,7 @@ export const body: Block[] = [
   { type: "h2", text: "Penutup" },
   { type: "p", text: "ERP yang berhasil bukan sekadar yang fiturnya lengkap, melainkan yang datanya dapat dipercaya. Data induk adalah fondasinya: jika fondasi itu retak, bangunan di atasnya akan terus bermasalah, seindah apa pun tampilannya. Waktu yang diinvestasikan untuk menyusun kode, aturan, dan tata kelola data sebelum peluncuran akan terbayar berkali-kali lewat laporan yang akurat dan keputusan yang lebih yakin." },
   { type: "p", text: "Jika bisnis Anda sedang mempertimbangkan ERP atau ingin merapikan data yang sudah menumpuk, mulailah dari data induk. Itu langkah yang tidak glamor, tetapi sering menjadi pembeda antara proyek yang berjalan mulus dan yang berlarut-larut." },
+  { type: "p", text: "Data lawan transaksi yang rapi sangat menentukan [sinkronisasi faktur pajak dengan Coretax](/blog/coretax-dan-erp-merapikan-data-faktur-pajak-dan-rekonsiliasi-bulanan)." },
   {
     type: "cta",
     title: "Ingin menerapkan ERP dengan data yang rapi sejak awal?",

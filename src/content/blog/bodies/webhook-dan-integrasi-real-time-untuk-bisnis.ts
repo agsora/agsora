@@ -109,6 +109,7 @@ export const body: Block[] = [
   { type: "h2", text: "Penutup" },
   { type: "p", text: "Webhook dan integrasi real time membuat sistem-sistem bisnis bekerja seperti satu kesatuan: stok, pesanan, pembayaran, dan layanan pelanggan saling mengabari tanpa menunggu tangan manusia. Manfaatnya terasa pada ketepatan data dan kecepatan reaksi." },
   { type: "p", text: "Namun keandalannya lahir dari detail: ketahanan terhadap pesan ganda, pemeriksaan pesan yang terlewat, keamanan, dan pemantauan. Bila detail itu diperhatikan sejak awal, integrasi menjadi tulang punggung operasional yang tenang, bukan sumber kejutan." },
+  { type: "p", text: "Lindungi penerima dan pengirim webhook dengan [rate limiting dan kuota API](/blog/rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan)." },
   {
     type: "cta",
     title: "Data antar sistem masih dipindahkan manual atau sering tidak sinkron?",

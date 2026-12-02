@@ -61,5 +61,6 @@ export const body: Block[] = [
   { type: "h2", text: "Rencana peralihan" },
   { type: "p", text: "Jalankan metering dalam mode bayangan selama beberapa periode: catat dan hitung tanpa menagih. Bandingkan dengan harga lama, temukan pelanggan yang tagihannya akan melonjak, lalu siapkan masa transisi atau pilihan paket. Beri pemberitahuan sesuai kontrak. Setelah akurasi terbukti dan tim dukungan dapat menjelaskan setiap baris tagihan, aktifkan penagihan bertahap." },
   { type: "p", text: "Mulailah dengan satu meter. Satu satuan yang akurat dan dipahami pelanggan jauh lebih berguna daripada lima meter yang diperdebatkan setiap bulan." },
+  { type: "p", text: "Kuota pemakaian juga perlu ditegakkan lewat [rate limiting dan kuota API](/blog/rate-limiting-dan-kuota-api-melindungi-aplikasi-bisnis-dari-lonjakan-dan-penyalahgunaan)." },
   { type: "cta", title: "Berencana menagih berdasarkan pemakaian?",text: "Agsora membantu merancang metering, aturan rating, portal pemakaian, dan integrasi penagihan yang dapat diaudit.",href: "/services/custom-software",label: "Konsultasi gratis" },
 ];
