@@ -11,6 +11,43 @@ concurrency:
   group: ecs-production-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  postgres-migration:
+    runs-on: ubuntu-24.04
+    container: node:24.23.0-bookworm
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: agsora_web
+          POSTGRES_HOST_AUTH_METHOD: trust
+        options: >-
+          --health-cmd "pg_isready -U postgres -d agsora_web"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Fetch exact public repository commit
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          git init source
+          cd source
+          git remote add origin https://github.com/agsora/agsora.git
+          git fetch --depth=1 origin "$COMMIT_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Test PostgreSQL migration and private storage
+        working-directory: source
+        env:
+          PGHOST: postgres
+          PGDATABASE: agsora_web
+          PGUSER: postgres
+          PG_INTEGRATION: '1'
+          NODE_ENV: test
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build-postgres-schema.mjs
+          node --test scripts/tests/*.test.mjs
   verify:
     runs-on: ubuntu-24.04
     container: node:24.23.0-bookworm

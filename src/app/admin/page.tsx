@@ -65,8 +65,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
       <AdminShell active="overview" title="Ringkasan">
         <section className="sn-card">
           <p className="sn-empty">
-            Tidak bisa memuat leads. Pastikan <code>SUPABASE_URL</code> dan <code>SUPABASE_SECRET_KEY</code> sudah diisi dan
-            migrasi di <code>supabase/migrations</code> sudah dijalankan.
+            Data belum dapat dimuat. Silakan coba kembali atau hubungi administrator.
           </p>
         </section>
       </AdminShell>

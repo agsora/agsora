@@ -1,20 +1,24 @@
 import "server-only";
 import { JOBS_TAG, type JobPost } from "@/lib/recruitment";
+import { unstable_cache } from "next/cache";
+import { databaseConfigured } from "./database";
+import { sbSelect } from "./supabase";
 
 /**
  * Open, published jobs for the public careers page. Cached and tagged, so a change in the dashboard
- * (updateTag(JOBS_TAG)) shows on the site without a redeploy. Empty when Supabase or the columns are missing.
+ * (updateTag(JOBS_TAG)) shows on the site without a redeploy. Empty when the database or the columns are missing.
  */
+const loadPublishedJobs = unstable_cache(async (): Promise<JobPost[]> => {
+  const rows = await sbSelect<JobPost>("jobs", "select=id,title,department,status,kind,location,summary,description,published,created_at&published=eq.true&status=eq.open&order=created_at.desc");
+  // Throw so a failed read is not cached as "no open positions".
+  if (!rows) throw new Error("jobs unavailable");
+  return rows;
+}, ["published-jobs-postgresql"], { tags: [JOBS_TAG], revalidate: 600 });
+
 export async function getPublishedJobs(): Promise<JobPost[]> {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
-  if (!url || !key) return [];
+  if (!databaseConfigured()) return [];
   try {
-    const res = await fetch(`${url}/rest/v1/jobs?select=id,title,department,status,kind,location,summary,description,published,created_at&published=eq.true&status=eq.open&order=created_at.desc`, {
-      headers: { apikey: key },
-      next: { tags: [JOBS_TAG], revalidate: 600 },
-    });
-    return res.ok ? ((await res.json()) as JobPost[]) : [];
+    return await loadPublishedJobs();
   } catch {
     return [];
   }

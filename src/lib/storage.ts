@@ -1,9 +1,10 @@
 import "server-only";
 import { uploadToDrive } from "@/lib/gdrive";
 import { sbInsert, sbSelect } from "@/lib/supabase";
+import { privateFilesConfigured, readPrivateFile, writePrivateFile } from "./private-files.server";
+import { databaseConfigured } from "./database";
 
-/** Private Supabase Storage bucket for signed agreements, handover certificates and other project files. */
-const BUCKET = "documents";
+/** Private ECS files; metadata and access relationships are stored in agsora_web. */
 export const MAX_UPLOAD = 4 * 1024 * 1024;
 const TYPES: Record<string, string> = { "application/pdf": "pdf", "image/png": "png", "image/jpeg": "jpg" };
 
@@ -21,16 +22,9 @@ export type DocumentRow = {
   created_at: string;
 };
 
-function config() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
-  return url && key ? { url, key } : null;
-}
-
 /** Validate and store one uploaded file for a quote. Returns an error message, or null on success. */
 export async function saveDocument(quoteId: number, file: unknown, kind: DocKind, by: "client" | "owner"): Promise<string | null> {
-  const db = config();
-  if (!db) return "Penyimpanan belum dikonfigurasi.";
+  if (!databaseConfigured() || !privateFilesConfigured()) return "Penyimpanan belum dikonfigurasi.";
   if (!(file instanceof File) || file.size === 0) return "Pilih file terlebih dahulu.";
   if (file.size > MAX_UPLOAD) return "Ukuran file maksimal 4 MB.";
   const ext = TYPES[file.type];
@@ -38,12 +32,8 @@ export async function saveDocument(quoteId: number, file: unknown, kind: DocKind
 
   const name = file.name.replace(/[^\w.\- ]/g, "_").slice(0, 120) || `dokumen.${ext}`;
   const path = `quote-${quoteId}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-  const res = await fetch(`${db.url}/storage/v1/object/${BUCKET}/${path}`, {
-    method: "POST",
-    headers: { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": file.type, "x-upsert": "false" },
-    body: Buffer.from(await file.arrayBuffer()),
-  });
-  if (!res.ok) return "Gagal mengunggah file. Pastikan migrasi penyimpanan dokumen sudah dijalankan.";
+  try { await writePrivateFile(path, new Uint8Array(await file.arrayBuffer())); }
+  catch { return "Gagal menyimpan dokumen."; }
   const row = await sbInsert("documents", { quote_id: quoteId, kind, uploaded_by: by, filename: name, path, size_bytes: file.size });
   return row ? null : "File terunggah, tetapi gagal dicatat.";
 }
@@ -54,14 +44,15 @@ export async function documentsOf(quoteId: number): Promise<DocumentRow[]> {
 
 /** Stream a stored file back as a download. */
 export async function documentResponse(doc: DocumentRow): Promise<Response> {
-  const db = config();
-  if (!db) return new Response("Not found", { status: 404 });
-  const res = await fetch(`${db.url}/storage/v1/object/${BUCKET}/${doc.path}`, { headers: { apikey: db.key, Authorization: `Bearer ${db.key}` }, cache: "no-store" });
-  if (!res.ok || !res.body) return new Response("Not found", { status: 404 });
-  return new Response(res.body, {
+  if (!privateFilesConfigured()) return new Response("Not found", { status: 404 });
+  let data: Uint8Array;
+  try { data = await readPrivateFile(doc.path); } catch { return new Response("Not found", { status: 404 }); }
+  const ext = doc.path.split(".").pop() ?? "";
+  const mime: Record<string, string> = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+  return new Response(new Uint8Array(data), {
     headers: {
-      "Content-Type": res.headers.get("content-type") ?? "application/octet-stream",
-      "Content-Disposition": `attachment; filename="${doc.filename.replace(/"/g, "")}"`,
+      "Content-Type": mime[ext] ?? "application/octet-stream",
+      "Content-Disposition": `attachment; filename="download.${ext}"; filename*=UTF-8''${encodeURIComponent(doc.filename)}`,
       "Cache-Control": "private, no-store",
       "X-Robots-Tag": "noindex",
     },
@@ -92,7 +83,7 @@ export async function checkApplicationFile(file: File): Promise<string | null> {
   return t.magic.every((b, i) => head[i] === b) ? null : "type";
 }
 
-/** Store one checked file: Google Drive when connected, otherwise the private Supabase bucket. */
+/** Store one checked file: Google Drive when configured, otherwise private ECS storage. */
 export async function saveApplicationFile(file: File, applicant: string, job: string): Promise<ApplicationFile | null> {
   const t = APPLY_TYPES[file.type];
   const base = file.name.replace(/\.[^.]+$/, "").replace(/[^\w.\- ]/g, "_").slice(0, 80) || "dokumen";
@@ -102,18 +93,13 @@ export async function saveApplicationFile(file: File, applicant: string, job: st
   const drive = await uploadToDrive(name, file.type, data, `Lamaran ${job} dari ${applicant} (website)`);
   if (drive) return { name, url: drive.url, size: file.size };
 
-  const db = config();
-  if (!db) return null;
+  if (!privateFilesConfigured()) return null;
   const path = `applications/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${t.ext}`;
-  const res = await fetch(`${db.url}/storage/v1/object/${BUCKET}/${path}`, {
-    method: "POST",
-    headers: { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": file.type, "x-upsert": "false" },
-    body: data,
-  });
-  return res.ok ? { name, path, size: file.size } : null;
+  try { await writePrivateFile(path, new Uint8Array(data)); return { name, path, size: file.size }; }
+  catch { return null; }
 }
 
-/** Download an application file kept in Supabase (owner only; the caller checks). */
+/** Download a private application file (owner only; the caller checks). */
 export async function applicationFileResponse(path: string): Promise<Response> {
   if (!/^applications\/[\w-]+\.(pdf|png|jpg|doc|docx)$/.test(path)) return new Response("Not found", { status: 404 });
   return documentResponse({ id: 0, quote_id: 0, kind: "other", uploaded_by: "client", filename: path.split("/")[1], path, size_bytes: null, created_at: "" });
