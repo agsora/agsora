@@ -10,7 +10,7 @@ function rootPath(): string {
   return resolve(root);
 }
 function safeKey(key: string): void {
-  if (!/^(?:quote-[1-9]\d*|applications)\/[a-zA-Z0-9._-]+\.(?:pdf|png|jpg|doc|docx)$/.test(key) || key.includes("..")) throw new Error("Invalid private file key");
+  if (!/^(?:quote-[1-9]\d*|applications|content)\/[a-zA-Z0-9._-]+\.(?:pdf|png|jpg|doc|docx)$/.test(key) || key.includes("..")) throw new Error("Invalid private file key");
 }
 async function filePath(key: string): Promise<string> {
   safeKey(key);

@@ -36,7 +36,7 @@ export type IgReport = {
 
 type Get = (path: string, params: Record<string, string>) => Promise<Record<string, unknown>>;
 
-function client(token: string, fetcher: typeof fetch): Get {
+export function graphGet(token: string, fetcher: typeof fetch = fetch): Get {
   return async (path, params) => {
     const url = new URL(`${API}/${path}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -75,7 +75,7 @@ export async function fetchInstagramReport(
   { token, accountId, days, now = Date.now() }: { token: string; accountId?: string; days: number; now?: number },
   fetcher: typeof fetch = fetch,
 ): Promise<IgReport> {
-  const get = client(token, fetcher);
+  const get = graphGet(token, fetcher);
   const id = accountId || (await findAccountId(get));
   if (!/^\d+$/.test(id)) throw new Error("ID akun Instagram harus berupa angka.");
   const warnings: string[] = [];
@@ -157,4 +157,19 @@ export async function fetchInstagramReport(
     posts: detailed,
     warnings,
   };
+}
+
+export type IgCalendarPost = { id: string; caption: string; permalink: string | null; day: string };
+
+/** Recent posts with the Jakarta date they went out, for the content calendar. */
+export async function fetchRecentPosts({ token, accountId }: { token: string; accountId?: string }, fetcher: typeof fetch = fetch): Promise<IgCalendarPost[]> {
+  const get = graphGet(token, fetcher);
+  const id = accountId || (await findAccountId(get));
+  if (!/^[0-9]+$/.test(id)) throw new Error("ID akun Instagram harus berupa angka.");
+  const body = await get(`${id}/media`, { fields: "id,caption,permalink,timestamp", limit: "50" });
+  return list(body.data).flatMap((m) => {
+    const at = Date.parse(str(m.timestamp));
+    if (Number.isNaN(at)) return [];
+    return [{ id: str(m.id), caption: str(m.caption).slice(0, 80), permalink: instagramLink(m.permalink), day: new Date(at + 7 * 3_600_000).toISOString().slice(0, 10) }];
+  });
 }
