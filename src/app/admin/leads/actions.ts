@@ -4,10 +4,14 @@ import { cookies, headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import {
   ADMIN_COOKIE,
+  DEVELOPER_COOKIE,
   DUMMY_HASH,
   SALES_COOKIE,
   SESSION_SECONDS,
   checkPassword,
+  developerEnabled,
+  developerToken,
+  developerUsername,
   isAdmin,
   ownerUsername,
   salesToken,
@@ -43,11 +47,20 @@ export async function login(_: string | null, formData: FormData): Promise<strin
   };
   const jar = await cookies();
 
-  if (!username || username === ownerUsername()) {
+  if (developerEnabled() && username === developerUsername()) {
+    // The developer always needs the second factor.
+    const ok = await verifyPassword(password, process.env.DEVELOPER_PASSWORD_HASH!);
+    if (!ok) return wrong;
+    if (!verifyTotp(String(formData.get("code") ?? ""), process.env.DEVELOPER_TOTP_SECRET?.trim())) return "Kode 2FA salah atau kedaluwarsa.";
+    jar.delete({ name: ADMIN_COOKIE, path: "/" });
+    jar.delete({ name: SALES_COOKIE, path: "/" });
+    jar.set(DEVELOPER_COOKIE, developerToken(), cookieOptions);
+  } else if (!username || username === ownerUsername()) {
     if (!checkPassword(password)) return wrong;
     // Second factor for the owner when OWNER_TOTP_SECRET is set.
     if (totpEnabled() && !verifyTotp(String(formData.get("code") ?? ""))) return "Kode 2FA salah atau kedaluwarsa.";
     jar.delete({ name: SALES_COOKIE, path: "/" });
+    jar.delete({ name: DEVELOPER_COOKIE, path: "/" });
     jar.set(ADMIN_COOKIE, sessionToken(), cookieOptions);
   } else {
     if (!/^[a-z0-9._-]{3,40}$/.test(username)) {
@@ -63,6 +76,7 @@ export async function login(_: string | null, formData: FormData): Promise<strin
     if (!user || !user.active || !ok) return wrong;
     jar.delete({ name: ADMIN_COOKIE, path: "/" });
     jar.delete({ name: ADMIN_COOKIE, path: "/admin" });
+    jar.delete({ name: DEVELOPER_COOKIE, path: "/" });
     jar.set(SALES_COOKIE, salesToken(user.id), cookieOptions);
   }
   refresh();
@@ -73,6 +87,7 @@ export async function logout() {
   const jar = await cookies();
   jar.delete({ name: ADMIN_COOKIE, path: "/" });
   jar.delete({ name: SALES_COOKIE, path: "/" });
+  jar.delete({ name: DEVELOPER_COOKIE, path: "/" });
   // Early builds scoped the owner cookie to /admin; clear that copy too so it cannot outlive a logout.
   jar.delete({ name: ADMIN_COOKIE, path: "/admin" });
   refresh();

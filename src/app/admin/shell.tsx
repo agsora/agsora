@@ -20,17 +20,18 @@ import {
   ShieldCheck,
   Users,
   Handshake,
+  Boxes,
 } from "lucide-react";
-import { adminEnabled, getSession, type Session } from "@/lib/admin-auth";
+import { adminEnabled, getSession, isDeveloper, type Session } from "@/lib/admin-auth";
 import { elapsedMs, requestStart } from "@/lib/request-timer";
 import { AdminBrand } from "./brand";
 import { logout } from "./leads/actions";
 import { LoginForm } from "./leads/login-form";
 
-type Role = Session["role"];
+type Role = Session["role"] | "developer";
 
 /** Where each role lands after login. */
-export const homeFor = (role: Role) => (role === "owner" ? "/admin" : "/admin/worksheet");
+export const homeFor = (role: Role) => (role === "owner" ? "/admin" : role === "developer" ? "/admin/produk" : "/admin/worksheet");
 
 /**
  * Disabled notice or login form when the visitor may not see the page; null when they may.
@@ -54,8 +55,9 @@ export async function adminGate(roles: Role[] = ["owner"]) {
     );
   }
   const session = await getSession();
-  if (!session) return <LoginForm />;
-  if (!roles.includes(session.role)) redirect(homeFor(session.role));
+  const role: Role | null = session?.role ?? ((await isDeveloper()) ? "developer" : null);
+  if (!role) return <LoginForm />;
+  if (!roles.includes(role)) redirect(homeFor(role));
   return null;
 }
 
@@ -76,6 +78,7 @@ const NAV = [
   { href: "/admin/recruitment", key: "recruitment", label: "Rekrutmen", icon: Briefcase, group: "Tim & pengaturan", roles: ["owner"] },
   { href: "/admin/security", key: "security", label: "Keamanan", icon: ShieldCheck, group: "Tim & pengaturan", roles: ["owner"] },
   { href: "/admin/sales", key: "sales", label: "Tim Sales", icon: Users, group: "Tim & pengaturan", roles: ["owner"] },
+  { href: "/admin/produk", key: "produk", label: "Agsora HRIS + POS", icon: Boxes, group: "Produk", roles: ["developer"] },
 ] as const;
 
 export type NavKey = (typeof NAV)[number]["key"];
@@ -92,8 +95,8 @@ export async function AdminShell({
   children: React.ReactNode;
 }) {
   const session = await getSession();
-  const role: Role = session?.role ?? "owner";
-  const name = session?.role === "sales" ? session.name : "Owner";
+  const role: Role = session?.role ?? ((await isDeveloper()) ? "developer" : "owner");
+  const name = session?.role === "sales" ? session.name : role === "developer" ? "Developer" : "Owner";
   const items = NAV.filter((n) => (n.roles as readonly Role[]).includes(role));
   const ms = elapsedMs();
 
@@ -144,7 +147,7 @@ export async function AdminShell({
           <div className="sn-user">
             <div className="sn-user-text">
               <strong>{name}</strong>
-              <span className="sn-muted">{role === "owner" ? title : "Sales"}</span>
+              <span className="sn-muted">{role === "owner" ? title : role === "developer" ? "Developer" : "Sales"}</span>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/admin/avatar.png" alt="" width={40} height={40} className="sn-avatar" />

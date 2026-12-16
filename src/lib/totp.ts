@@ -52,8 +52,7 @@ function code(secret: Buffer, counter: number) {
 export const totpEnabled = () => Boolean(process.env.OWNER_TOTP_SECRET?.trim());
 
 /** Accepts the current code and one step either side, to absorb clock drift. */
-export function verifyTotp(input: string): boolean {
-  const raw = process.env.OWNER_TOTP_SECRET?.trim();
+export function verifyTotp(input: string, raw = process.env.OWNER_TOTP_SECRET?.trim()): boolean {
   const given = input.replace(/\D/g, "");
   if (!raw || given.length !== 6) return false;
   const secret = base32Decode(raw);

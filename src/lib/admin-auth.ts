@@ -4,7 +4,7 @@ import { cache } from "react";
 import { sbSelect } from "@/lib/supabase";
 
 /**
- * Dashboard auth with two roles.
+ * Dashboard auth with three roles.
  *
  * - owner: username ADMIN_USERNAME (default "owner") + ADMIN_PASSWORD. The
  *   cookie is an HMAC of a fixed label keyed by the password, so changing the
@@ -12,9 +12,13 @@ import { sbSelect } from "@/lib/supabase";
  * - sales: accounts in public.sales_users (scrypt password hashes), created by
  *   the owner. The cookie is a signed "<id>.<expiry>" token; every request
  *   re-reads the account, so deactivating a sales agent cuts access at once.
+ * - developer: DEVELOPER_USERNAME + scrypt hash in DEVELOPER_PASSWORD_HASH + TOTP (DEVELOPER_TOTP_SECRET, required).
+ *   Sees only the product menu (Agsora HRIS + POS); made with scripts/create-developer.mjs. Changing the
+ *   hash signs the developer out.
  */
 export const ADMIN_COOKIE = "agsora_admin";
 export const SALES_COOKIE = "agsora_sales";
+export const DEVELOPER_COOKIE = "agsora_dev";
 export const SESSION_SECONDS = 60 * 60 * 12;
 
 export type Session = { role: "owner" } | { role: "sales"; id: number; name: string };
@@ -71,6 +75,38 @@ export async function verifyPassword(password: string, stored: string) {
   const key = await scrypt(password, Buffer.from(saltHex, "hex"));
   const expected = Buffer.from(hashHex, "hex");
   return key.length === expected.length && timingSafeEqual(key, expected);
+}
+
+// ---- developer ----
+
+export const developerUsername = () => (process.env.DEVELOPER_USERNAME ?? "").trim().toLowerCase();
+
+/** Off unless a username, a password hash and a TOTP secret are all set. */
+export const developerEnabled = () =>
+  Boolean(developerUsername() && process.env.DEVELOPER_PASSWORD_HASH?.startsWith("scrypt$") && process.env.DEVELOPER_TOTP_SECRET?.trim());
+
+function developerSignature(payload: string) {
+  return createHmac("sha256", `${process.env.DEVELOPER_PASSWORD_HASH ?? ""}:developer`).update(payload).digest("hex");
+}
+
+export function developerToken() {
+  const payload = `dev.${Math.floor(Date.now() / 1000) + SESSION_SECONDS}`;
+  return `${payload}.${developerSignature(payload)}`;
+}
+
+function readDeveloperToken(token: string | undefined): boolean {
+  if (!token || !developerEnabled()) return false;
+  const [label, exp, sig] = token.split(".");
+  if (label !== "dev" || !exp || !sig || !safeEqual(sig, developerSignature(`${label}.${exp}`))) return false;
+  return Number(exp) >= Date.now() / 1000;
+}
+
+/**
+ * True only for a signed-in developer. Deliberately not part of getSession(): older code treats any
+ * non-sales session as the owner, so a developer must look signed out to it.
+ */
+export async function isDeveloper() {
+  return readDeveloperToken((await cookies()).get(DEVELOPER_COOKIE)?.value);
 }
 
 // ---- sales session cookie ----

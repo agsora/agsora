@@ -3,15 +3,15 @@ import { ProductsBody } from "@/components/sections/products-body";
 import { pageMeta } from "@/i18n/page-meta";
 import { localeFromParams, type LangParams } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo";
+import { PRODUCTS_LAUNCHED } from "@/config/products";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const locale = await localeFromParams(params);
   return {
     ...pageMetadata({ ...pageMeta.products[locale], path: "/products", locale }),
-    // A placeholder until the first product launches: keep it out of search
-    // results (and the sitemap) so it can't rank as a thin page, but let
-    // crawlers follow its links.
-    robots: { index: false, follow: true },
+    // Until the products launch (prices and the public app aren't ready), keep
+    // product pages out of search results and the sitemap; links stay followable.
+    ...(PRODUCTS_LAUNCHED ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
