@@ -16,7 +16,7 @@ export function LoginForm() {
           <AdminBrand center />
         </div>
         <h2 className="sn-auth-title">Selamat datang di AG·SORA! 👋</h2>
-        <p style={{ marginBottom: "1.5rem" }}>Masuk sebagai owner atau sales untuk membuka dashboard.</p>
+        <p style={{ marginBottom: "1.5rem" }}>Masuk sebagai owner, sales, atau developer untuk membuka dashboard.</p>
         <form action={action} style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
           <div>
             <label htmlFor="username" className="sn-label">
@@ -55,7 +55,7 @@ export function LoginForm() {
           </div>
           <div>
             <label htmlFor="code" className="sn-label">
-              Kode 2FA (owner, bila aktif)
+              Kode 2FA (owner bila aktif, developer wajib)
             </label>
             <input id="code" className="sn-input" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="6 digit dari aplikasi authenticator" />
           </div>

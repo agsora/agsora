@@ -87,16 +87,16 @@ export const pageMeta = {
     id: {
       title: "Produk",
       description:
-        "Produk software siap pakai dari AG·SORA segera hadir. Sementara itu, lihat layanan pengembangan custom kami.",
+        "HRIS Agsora dan POS Agsora: software berlangganan dari AG·SORA untuk karyawan, absensi, payroll, kasir, dan stok dalam satu akun.",
     },
     en: {
       title: "Products",
       description:
-        "Ready-to-use software products from AG·SORA are coming soon. Meanwhile, see our custom development services.",
+        "HRIS Agsora and POS Agsora: subscription software from AG·SORA for people, attendance, payroll, checkout, and stock under one account.",
     },
     zh: {
       title: "产品",
-      description: "AG·SORA 开箱即用的软件产品即将推出。在此之前，欢迎了解我们的定制开发服务与作品集。",
+      description: "HRIS Agsora 与 POS Agsora：AG·SORA 的订阅软件，在一个账号中管理员工、考勤、薪资、收银与库存。",
     },
   },
   blog: {
