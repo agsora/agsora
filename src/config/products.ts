@@ -1,4 +1,4 @@
-// Produk siap pakai AG·SORA (SaaS): POS Agsora dan HRIS Agsora.
+// Produk siap pakai AG·SORA (SaaS): HRIS Agsora.
 // Isi fitur & class mengikuti katalog fitur di API produk (agsora produk/api/src/features/catalog.ts).
 // Tanpa angka pelanggan, testimoni, atau harga: harga tiap class diumumkan saat rilis.
 import type { Locale } from "@/i18n/routing";
@@ -7,7 +7,7 @@ type L<T = string> = Record<Locale, T>;
 
 /** Selama false: halaman produk tidak diindeks mesin pencari dan tidak ada di sitemap; CTA ke WhatsApp, bukan ke aplikasi. */
 export const PRODUCTS_LAUNCHED = false;
-export const PRODUCT_APP_URL = "https://app.agsora.tech";
+export const PRODUCT_APP_URL = "https://hris.agsora.tech";
 
 export type Tier = "silver" | "gold" | "platinum";
 export const TIERS: { id: Tier; name: string }[] = [
@@ -16,7 +16,7 @@ export const TIERS: { id: Tier; name: string }[] = [
   { id: "platinum", name: "Platinum" },
 ];
 
-export type ProductId = "hris" | "pos";
+export type ProductId = "hris";
 
 export interface ProductFeature {
   /** Nama ikon lucide (dipetakan di komponen) */
@@ -60,9 +60,9 @@ export const products: Product[] = [
       zh: "从应聘第一天到最后一张工资单，人事井井有条",
     },
     intro: {
-      id: "HRIS Agsora menyatukan data karyawan, absensi GPS, cuti, lembur, payroll dengan PPh 21 TER dan BPJS, approval bertingkat, rekrutmen dengan psikotes online, KPI, dan training. Fitur terbuka sesuai class langganan, dan bisa digabung dengan POS Agsora dalam satu akun.",
-      en: "HRIS Agsora brings together employee records, GPS attendance, leave, overtime, payroll with Indonesian PPh 21 (TER) and BPJS, multi-level approvals, hiring with online psychometric tests, KPIs, and training. Features unlock by subscription class, and it can share one account with POS Agsora.",
-      zh: "HRIS Agsora 将员工档案、GPS 考勤、请假、加班、含印尼 PPh 21（TER）与 BPJS 的薪资、多级审批、含在线心理测评的招聘、KPI 与培训整合在一起。功能按订阅等级开放，并可与 POS Agsora 共用一个账号。",
+      id: "HRIS Agsora menyatukan data karyawan, absensi GPS, cuti, lembur, payroll dengan PPh 21 TER dan BPJS, approval bertingkat, rekrutmen dengan psikotes online, KPI, dan training. Fitur terbuka sesuai class langganan.",
+      en: "HRIS Agsora brings together employee records, GPS attendance, leave, overtime, payroll with Indonesian PPh 21 (TER) and BPJS, multi-level approvals, hiring with online psychometric tests, KPIs, and training. Features unlock by subscription class.",
+      zh: "HRIS Agsora 将员工档案、GPS 考勤、请假、加班、含印尼 PPh 21（TER）与 BPJS 的薪资、多级审批、含在线心理测评的招聘、KPI 与培训整合在一起。功能按订阅等级开放。",
     },
     metaTitle: {
       id: "HRIS Agsora — Aplikasi HR, Absensi & Payroll PPh 21 | AG·SORA",
@@ -127,10 +127,6 @@ export const products: Product[] = [
         title: { id: "Aturan Indonesia sudah terpasang", en: "Indonesian rules built in", zh: "内置印尼法规" },
         body: { id: "Tarif PPh 21 TER, PTKP, program BPJS, libur nasional, dan data wilayah serta bank sudah tersedia sejak hari pertama.", en: "PPh 21 TER rates, PTKP, BPJS programmes, national holidays, and region and bank data are ready on day one.", zh: "PPh 21 TER 税率、PTKP、BPJS 项目、国定假日以及地区与银行数据开箱即用。" },
       },
-      {
-        title: { id: "Satu akun dengan POS", en: "One account with POS", zh: "与 POS 共用账号" },
-        body: { id: "Pakai HRIS saja, POS saja, atau keduanya dalam satu langganan dan satu daftar pengguna.", en: "Use HRIS only, POS only, or both under one subscription and one user list.", zh: "可只用 HRIS、只用 POS，或在同一订阅与用户列表下两者兼用。" },
-      },
     ],
     faqs: [
       {
@@ -152,93 +148,6 @@ export const products: Product[] = [
       {
         question: { id: "Apakah ada aplikasi mobile?", en: "Is there a mobile app?", zh: "有手机应用吗？" },
         answer: { id: "Aplikasi Android dan iOS untuk absen, cuti, dan slip gaji sedang dibangun. Sementara itu semua fitur bisa dipakai lewat browser di ponsel.", en: "Android and iOS apps for attendance, leave, and payslips are being built. Meanwhile everything works in a phone browser.", zh: "用于打卡、请假与工资单的 Android 与 iOS 应用正在开发中。目前可通过手机浏览器使用全部功能。" },
-      },
-    ],
-  },
-  {
-    id: "pos",
-    name: "POS Agsora",
-    status: "building",
-    tagline: {
-      id: "Kasir, stok, pembelian, dan laporan toko yang tersambung dengan tim Anda.",
-      en: "Checkout, stock, purchasing, and store reports connected to your team.",
-      zh: "收银、库存、采购与门店报表，与团队紧密相连。",
-    },
-    h1: {
-      id: "Kasir yang cepat, stok yang jujur, dan laporan yang langsung terbaca",
-      en: "Fast checkout, honest stock, and reports you can read at a glance",
-      zh: "收银快、库存准、报表一目了然",
-    },
-    intro: {
-      id: "POS Agsora sedang dibangun di atas fondasi yang sama dengan HRIS Agsora: akun, cabang, dan pengguna yang sama, dengan fitur yang terbuka sesuai class. Daftar fitur di bawah adalah cakupan yang kami siapkan untuk rilis.",
-      en: "POS Agsora is being built on the same foundation as HRIS Agsora: the same account, branches, and users, with features unlocking by class. The features below are the scope we are preparing for launch.",
-      zh: "POS Agsora 正在与 HRIS Agsora 相同的基础上开发：同一账号、分店与用户，功能按等级开放。以下为我们为发布准备的功能范围。",
-    },
-    metaTitle: {
-      id: "POS Agsora — Aplikasi Kasir, Stok & Laporan Toko | AG·SORA",
-      en: "POS Agsora — Point of Sale, Stock & Store Reports | AG·SORA",
-      zh: "POS Agsora — 收银、库存与门店报表系统 | AG·SORA",
-    },
-    metaDescription: {
-      id: "Aplikasi kasir dengan scan barcode, shift, stok per gudang, pembelian, promo, piutang, dan akuntansi, tersambung dengan HRIS Agsora. Sedang dibangun oleh AG·SORA.",
-      en: "Point of sale with barcode scanning, shifts, per-warehouse stock, purchasing, promotions, receivables, and accounting, connected to HRIS Agsora. In development by AG·SORA.",
-      zh: "支持扫码收银、班次、分仓库存、采购、促销、应收与会计，并与 HRIS Agsora 连通的收银系统。AG·SORA 开发中。",
-    },
-    groups: [
-      {
-        title: { id: "Penjualan", en: "Sales", zh: "销售" },
-        features: [
-          f("scan-barcode", "silver", { id: "Kasir cepat", en: "Fast checkout", zh: "快速收银" }, { id: "Scan barcode, diskon, beberapa metode bayar, dan struk printer thermal.", en: "Barcode scanning, discounts, multiple payment methods, and thermal receipts.", zh: "扫码、折扣、多种支付方式与热敏小票。" }),
-          f("clock", "silver", { id: "Shift kasir", en: "Cashier shifts", zh: "收银班次" }, { id: "Buka-tutup shift dengan setoran dan selisih kas yang tercatat.", en: "Open and close shifts with recorded deposits and cash differences.", zh: "开关班并记录交款与现金差额。" }),
-          f("tag", "gold", { id: "Promo & voucher", en: "Promotions & vouchers", zh: "促销与优惠券" }, { id: "Harga promo, voucher, dan barang gratis dengan periode berlaku.", en: "Promo prices, vouchers, and free items with validity periods.", zh: "设定有效期的促销价、优惠券与赠品。" }),
-          f("hand-coins", "gold", { id: "Piutang pelanggan", en: "Customer credit", zh: "客户赊账" }, { id: "Penjualan tempo, batas kredit, dan pelunasan bertahap.", en: "Sales on credit, credit limits, and partial settlements.", zh: "赊销、信用额度与分期结清。" }),
-        ],
-      },
-      {
-        title: { id: "Persediaan", en: "Inventory", zh: "库存" },
-        features: [
-          f("package", "silver", { id: "Produk & harga", en: "Products & pricing", zh: "商品与价格" }, { id: "Satuan bertingkat, banyak barcode, dan beberapa level harga.", en: "Multiple units, several barcodes, and price levels.", zh: "多级单位、多条码与多档价格。" }),
-          f("warehouse", "silver", { id: "Stok & kartu stok", en: "Stock & stock cards", zh: "库存与库存卡" }, { id: "Stok per gudang dengan riwayat setiap keluar-masuk barang.", en: "Stock per warehouse with the history of every movement.", zh: "按仓库管理库存，每笔进出均有记录。" }),
-          f("truck", "gold", { id: "Pembelian", en: "Purchasing", zh: "采购" }, { id: "Pesanan ke pemasok dan penerimaan barang yang menambah stok.", en: "Supplier orders and goods receipts that add to stock.", zh: "向供应商下单，收货自动入库。" }),
-          f("arrow-left-right", "gold", { id: "Transfer & opname", en: "Transfers & stock counts", zh: "调拨与盘点" }, { id: "Pindah barang antar gudang atau cabang, hitung fisik, dan penyesuaian.", en: "Move goods between warehouses or branches, count stock, and adjust.", zh: "仓库或分店间调拨、实物盘点与调整。" }),
-        ],
-      },
-      {
-        title: { id: "Keuangan & laporan", en: "Finance & reports", zh: "财务与报表" },
-        features: [
-          f("chart-column", "silver", { id: "Laporan toko", en: "Store reports", zh: "门店报表" }, { id: "Omzet, laba kotor, dan produk terlaris per cabang.", en: "Revenue, gross profit, and best sellers per branch.", zh: "各分店营业额、毛利与畅销商品。" }),
-          f("book-open", "platinum", { id: "Akuntansi otomatis", en: "Automatic accounting", zh: "自动记账" }, { id: "Jurnal otomatis dari penjualan dan pembelian, kas & bank, laporan keuangan.", en: "Journals posted from sales and purchases, cash & bank, financial statements.", zh: "由销售与采购自动生成分录、现金与银行、财务报表。" }),
-          f("building-2", "platinum", { id: "Aset tetap", en: "Fixed assets", zh: "固定资产" }, { id: "Daftar aset dan penyusutan.", en: "Asset register and depreciation.", zh: "资产登记与折旧。" }),
-          f("table-properties", "platinum", { id: "Desain laporan", en: "Report designer", zh: "报表设计" }, { id: "Susun laporan sesuai kebutuhan usaha Anda.", en: "Build reports around how your business works.", zh: "按业务需要自建报表。" }),
-        ],
-      },
-    ],
-    highlights: [
-      {
-        title: { id: "Satu akun dengan HRIS", en: "One account with HRIS", zh: "与 HRIS 共用账号" },
-        body: { id: "Cabang, pengguna, dan peran yang sama dipakai POS dan HRIS, jadi kasir baru cukup didaftarkan sekali.", en: "POS and HRIS share branches, users, and roles, so a new cashier is set up once.", zh: "POS 与 HRIS 共用分店、用户与角色，新收银员只需设置一次。" },
-      },
-      {
-        title: { id: "Kasir terhubung ke absensi", en: "Cashiers tied to attendance", zh: "收银与考勤相连" },
-        body: { id: "Rencana rilis: shift kasir hanya bisa dibuka setelah absen masuk, dan penjualan per kasir bisa menjadi insentif di payroll.", en: "Planned for launch: a cashier shift opens only after clock-in, and sales per cashier can feed incentives in payroll.", zh: "计划发布：打卡后才能开班，且每位收银员的销售额可计入薪资奖金。" },
-      },
-      {
-        title: { id: "Data tiap usaha terpisah", en: "Each business's data kept apart", zh: "各商户数据彼此隔离" },
-        body: { id: "Fondasi yang sama dengan HRIS: pemisahan data antar merchant dijaga di aplikasi dan database.", en: "Same foundation as HRIS: separation between merchants is enforced in the app and the database.", zh: "与 HRIS 相同的基础：商户间数据隔离在应用与数据库两层强制执行。" },
-      },
-    ],
-    faqs: [
-      {
-        question: { id: "Kapan POS Agsora rilis?", en: "When does POS Agsora launch?", zh: "POS Agsora 何时发布？" },
-        answer: { id: "POS sedang dibangun setelah HRIS. Daftar akses awal lewat WhatsApp agar kami kabari saat siap dicoba.", en: "POS is being built after HRIS. Sign up for early access on WhatsApp and we'll tell you when it's ready to try.", zh: "POS 正在 HRIS 之后开发。可通过 WhatsApp 登记抢先体验，就绪后我们会通知您。" },
-      },
-      {
-        question: { id: "Apakah bisa dipakai tanpa HRIS?", en: "Can I use it without HRIS?", zh: "可以不用 HRIS 单独使用吗？" },
-        answer: { id: "Bisa. Paket bisa POS saja, HRIS saja, atau keduanya.", en: "Yes. A plan can be POS only, HRIS only, or both.", zh: "可以。可选仅 POS、仅 HRIS 或两者兼用。" },
-      },
-      {
-        question: { id: "Berapa harganya?", en: "How much does it cost?", zh: "价格是多少？" },
-        answer: { id: "Harga tiap class diumumkan saat rilis.", en: "Prices for each class will be announced at launch.", zh: "各等级价格将在发布时公布。" },
       },
     ],
   },
