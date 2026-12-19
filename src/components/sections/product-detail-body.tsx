@@ -132,7 +132,7 @@ export function TierBadge({ tier }: { tier: Tier }) {
 export function ProductDetailBody({ product }: { product: Product }) {
   const { locale } = useLocale();
   const s = S[locale];
-  const other = products.find((p) => p.id !== product.id)!;
+  const other = products.find((p) => p.id !== product.id);
   const ready = product.status === "available";
   const allFeatures = product.groups.flatMap((g) => g.features);
 
@@ -268,6 +268,7 @@ export function ProductDetailBody({ product }: { product: Product }) {
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
             <div>
               <SectionHeading eyebrow={s.faq} title={product.name} />
+              {other && (
               <Link
                 href={`/products/${other.id}`}
                 className="mt-10 flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface-1 p-5 transition hover:border-line-strong"
@@ -279,6 +280,7 @@ export function ProductDetailBody({ product }: { product: Product }) {
                 </span>
                 <ArrowRight className="h-5 w-5 shrink-0 text-ink-muted" />
               </Link>
+              )}
             </div>
             <FaqList
               openFirst

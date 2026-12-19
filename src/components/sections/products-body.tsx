@@ -32,71 +32,71 @@ const S: Record<
 > = {
   id: {
     eyebrow: "Produk AG·SORA",
-    title: "Software siap pakai untuk toko dan tim Anda",
+    title: "Software HR siap pakai untuk tim Anda",
     description:
-      "Selain membangun sistem custom, kami menyiapkan dua produk berlangganan: HRIS Agsora untuk urusan karyawan dan POS Agsora untuk kasir dan stok. Pakai salah satu atau keduanya dalam satu akun.",
+      "Selain membangun sistem custom, kami menyiapkan produk berlangganan HRIS Agsora: data karyawan, absensi, cuti, payroll, sampai rekrutmen dalam satu aplikasi.",
     available: "Akses awal dibuka",
     building: "Sedang dibangun",
     more: "Lihat detail",
     modules: "modul",
-    togetherEyebrow: "Satu akun",
-    togetherTitle: "HRIS dan POS berbagi fondasi yang sama",
-    togetherBody: "Keduanya dibangun di atas akun, cabang, dan pengguna yang sama, jadi Anda tidak mengelola dua sistem terpisah.",
+    togetherEyebrow: "Mulai cepat",
+    togetherTitle: "Satu akun untuk seluruh tim HR",
+    togetherBody: "Cabang, pengguna, dan peran diatur sekali. Admin HR, atasan, dan karyawan masuk ke aplikasi yang sama dengan akses masing-masing.",
     together: [
       "Masuk dengan nama usaha + email, lalu password atau kode OTP email",
-      "Cabang, pengguna, dan peran diatur sekali untuk kedua produk",
-      "Paket bisa HRIS saja, POS saja, atau keduanya",
+      "Cabang, pengguna, dan peran diatur sekali",
+      "Karyawan bisa absen dan mengajukan cuti dari ponsel",
       "Masa coba 14 hari tanpa kartu kredit",
     ],
     classesTitle: "Tiga class, fitur terbuka bertahap",
     classes: {
-      silver: "Kebutuhan dasar: data karyawan, absensi, cuti; kasir, produk, dan stok satu gudang.",
-      gold: "Untuk usaha yang tumbuh: payroll, PPh 21, BPJS, approval; pembelian, transfer, opname, promo.",
-      platinum: "Lengkap: rekrutmen, psikotes, KPI, training, API; akuntansi, aset, dan desain laporan.",
+      silver: "Kebutuhan dasar: data karyawan, absensi, dan cuti.",
+      gold: "Untuk usaha yang tumbuh: payroll, PPh 21, BPJS, lembur, approval, reimburse.",
+      platinum: "Lengkap: rekrutmen, psikotes, KPI, training, dan API.",
     },
   },
   en: {
     eyebrow: "AG·SORA Products",
-    title: "Ready-to-use software for your store and your team",
+    title: "Ready-to-use HR software for your team",
     description:
-      "Alongside custom builds, we're preparing two subscription products: HRIS Agsora for people operations and POS Agsora for checkout and stock. Use either one or both under one account.",
+      "Alongside custom builds, we're preparing a subscription product, HRIS Agsora: employee records, attendance, leave, payroll, and hiring in one app.",
     available: "Early access open",
     building: "In development",
     more: "See details",
     modules: "modules",
-    togetherEyebrow: "One account",
-    togetherTitle: "HRIS and POS share one foundation",
-    togetherBody: "Both are built on the same account, branches, and users, so you never run two separate systems.",
+    togetherEyebrow: "Quick start",
+    togetherTitle: "One account for your whole HR team",
+    togetherBody: "Branches, users, and roles are set up once. HR admins, managers, and employees use the same app with their own access.",
     together: [
       "Sign in with business name + email, then a password or an email code",
-      "Branches, users, and roles set up once for both products",
-      "Plans can be HRIS only, POS only, or both",
+      "Branches, users, and roles set up once",
+      "Employees can clock in and request leave from their phone",
       "14-day trial, no credit card",
     ],
     classesTitle: "Three classes, features unlock step by step",
     classes: {
-      silver: "The essentials: employee records, attendance, leave; checkout, products, and single-warehouse stock.",
-      gold: "For growing businesses: payroll, PPh 21, BPJS, approvals; purchasing, transfers, stock counts, promotions.",
-      platinum: "Everything: hiring, psychometric tests, KPIs, training, API; accounting, assets, and report design.",
+      silver: "The essentials: employee records, attendance, and leave.",
+      gold: "For growing businesses: payroll, PPh 21, BPJS, overtime, approvals, expenses.",
+      platinum: "Everything: hiring, psychometric tests, KPIs, training, and the API.",
     },
   },
   zh: {
     eyebrow: "AG·SORA 产品",
-    title: "为门店与团队准备的开箱即用软件",
-    description: "除定制开发外，我们正在准备两款订阅产品：负责人事的 HRIS Agsora 与负责收银和库存的 POS Agsora。可单独使用，也可在同一账号下同时使用。",
+    title: "为您的团队准备的开箱即用人事软件",
+    description: "除定制开发外，我们正在准备订阅产品 HRIS Agsora：员工档案、考勤、请假、薪资到招聘，一个应用全搞定。",
     available: "抢先体验开放中",
     building: "开发中",
     more: "查看详情",
     modules: "个模块",
-    togetherEyebrow: "一个账号",
-    togetherTitle: "HRIS 与 POS 共享同一基础",
-    togetherBody: "两者基于同一账号、分店与用户，无需维护两套独立系统。",
-    together: ["用商户名 + 邮箱登录，可选密码或邮件验证码", "分店、用户与角色一次设置，两款产品通用", "可选仅 HRIS、仅 POS 或两者兼用", "免费试用 14 天，无需信用卡"],
+    togetherEyebrow: "快速上手",
+    togetherTitle: "整个人事团队一个账号",
+    togetherBody: "分店、用户与角色只需设置一次。HR 管理员、主管与员工使用同一应用，各有权限。",
+    together: ["用商户名 + 邮箱登录，可选密码或邮件验证码", "分店、用户与角色一次设置", "员工可用手机打卡与请假", "免费试用 14 天，无需信用卡"],
     classesTitle: "三个等级，功能逐级开放",
     classes: {
-      silver: "基础：员工档案、考勤、请假；收银、商品与单仓库存。",
-      gold: "成长型企业：薪资、PPh 21、BPJS、审批；采购、调拨、盘点、促销。",
-      platinum: "全部功能：招聘、心理测评、KPI、培训、API；会计、资产与报表设计。",
+      silver: "基础：员工档案、考勤与请假。",
+      gold: "成长型企业：薪资、PPh 21、BPJS、加班、审批、报销。",
+      platinum: "全部功能：招聘、心理测评、KPI、培训与 API。",
     },
   },
 };
@@ -111,7 +111,7 @@ export function ProductsBody() {
 
       <Section>
         <Container className="max-w-6xl">
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6">
             {products.map((p) => {
               const ready = p.status === "available";
               const features = p.groups.flatMap((g) => g.features);

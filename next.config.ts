@@ -49,6 +49,9 @@ const nextConfig: NextConfig = {
     // Page 1 of the archive is /blog; never let a second URL compete with it.
     return [
       { source: "/blog/page/1", destination: "/blog", permanent: true },
+      // POS Agsora tidak dijual lagi
+      { source: "/products/pos", destination: "/products/hris", permanent: true },
+      { source: "/:lang(en|zh)/products/pos", destination: "/:lang/products/hris", permanent: true },
       { source: "/:lang(en|zh)/blog/page/1", destination: "/:lang/blog", permanent: true },
       // The portfolio section was removed; keep old URLs (and their links) alive.
       { source: "/:lang(en|zh)/portofolio/:path*", destination: "/:lang/services", permanent: true },
