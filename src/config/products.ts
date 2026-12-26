@@ -139,7 +139,7 @@ export const products: Product[] = [
       },
       {
         question: { id: "Bisakah dicoba dulu?", en: "Can I try it first?", zh: "可以先试用吗？" },
-        answer: { id: "Ya. Setiap usaha baru mendapat masa coba 14 hari dengan fitur setara Gold, tanpa kartu kredit.", en: "Yes. Every new business gets a 14-day trial with Gold-level features, no credit card needed.", zh: "可以。每个新商户可免费试用 14 天，享 Gold 等级功能，无需信用卡。" },
+        answer: { id: "Ya. Setiap usaha baru bisa mencoba semua fitur selama 14 hari tanpa kartu kredit, apa pun class yang dipilih nanti. Setelah itu fitur mengikuti class Anda, dan data tetap tersimpan.", en: "Yes. Every new business can try every feature for 14 days, no credit card needed, whichever class you choose later. After that, features follow your class and your data stays.", zh: "可以。每个新商户可免费试用全部功能 14 天，无需信用卡，之后选择任何等级均可。试用结束后，功能按所选等级开放，数据会保留。" },
       },
       {
         question: { id: "Apa yang terjadi jika langganan berakhir?", en: "What happens when the subscription ends?", zh: "订阅到期后会怎样？" },
