@@ -46,7 +46,7 @@ const S: Record<
       "Masuk dengan nama usaha + email, lalu password atau kode OTP email",
       "Cabang, pengguna, dan peran diatur sekali",
       "Karyawan bisa absen dan mengajukan cuti dari ponsel",
-      "Masa coba 14 hari tanpa kartu kredit",
+      "Coba semua fitur 14 hari, tanpa kartu kredit",
     ],
     classesTitle: "Tiga class, fitur terbuka bertahap",
     classes: {
@@ -71,7 +71,7 @@ const S: Record<
       "Sign in with business name + email, then a password or an email code",
       "Branches, users, and roles set up once",
       "Employees can clock in and request leave from their phone",
-      "14-day trial, no credit card",
+      "Every feature free for 14 days, no credit card",
     ],
     classesTitle: "Three classes, features unlock step by step",
     classes: {
@@ -91,7 +91,7 @@ const S: Record<
     togetherEyebrow: "快速上手",
     togetherTitle: "整个人事团队一个账号",
     togetherBody: "分店、用户与角色只需设置一次。HR 管理员、主管与员工使用同一应用，各有权限。",
-    together: ["用商户名 + 邮箱登录，可选密码或邮件验证码", "分店、用户与角色一次设置", "员工可用手机打卡与请假", "免费试用 14 天，无需信用卡"],
+    together: ["用商户名 + 邮箱登录，可选密码或邮件验证码", "分店、用户与角色一次设置", "员工可用手机打卡与请假", "免费试用全部功能 14 天，无需信用卡"],
     classesTitle: "三个等级，功能逐级开放",
     classes: {
       silver: "基础：员工档案、考勤与请假。",
