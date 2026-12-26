@@ -78,7 +78,7 @@ const NAV = [
   { href: "/admin/recruitment", key: "recruitment", label: "Rekrutmen", icon: Briefcase, group: "Tim & pengaturan", roles: ["owner"] },
   { href: "/admin/security", key: "security", label: "Keamanan", icon: ShieldCheck, group: "Tim & pengaturan", roles: ["owner"] },
   { href: "/admin/sales", key: "sales", label: "Tim Sales", icon: Users, group: "Tim & pengaturan", roles: ["owner"] },
-  { href: "/admin/produk", key: "produk", label: "Agsora HRIS + POS", icon: Boxes, group: "Produk", roles: ["developer"] },
+  { href: "/admin/produk", key: "produk", label: "Produk Agsora", icon: Boxes, group: "Produk", roles: ["developer"] },
 ] as const;
 
 export type NavKey = (typeof NAV)[number]["key"];

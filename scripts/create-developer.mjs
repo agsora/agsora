@@ -1,12 +1,12 @@
-// Membuat kredensial developer untuk menu "Agsora HRIS + POS" di dashboard.
-//   node scripts/create-developer.mjs <username>
+// Membuat kredensial developer untuk menu "Produk Agsora" di admin.
+//   node scripts/create-developer.mjs <email atau username>
 // Password diketik sendiri (tidak tampil). Hasilnya ditempel ke environment server, bukan ke repo.
 import { randomBytes, scrypt } from "node:crypto";
 import { createInterface } from "node:readline";
 
 const username = (process.argv[2] ?? "").trim().toLowerCase();
-if (!/^[a-z0-9._-]{3,40}$/.test(username)) {
-  console.error("Pakai: node scripts/create-developer.mjs <username>  (3-40 huruf kecil/angka)");
+if (!/^[a-z0-9._-]{3,40}(@[a-z0-9-]+(\.[a-z0-9-]+)+)?$/.test(username)) {
+  console.error("Pakai: node scripts/create-developer.mjs <email atau username>  (mis. hello@agsora.tech)");
   process.exit(1);
 }
 
