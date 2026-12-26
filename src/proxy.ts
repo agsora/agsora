@@ -10,9 +10,10 @@ import { NextResponse, type NextRequest } from "next/server";
  * nothing, so that would hide the Indonesian pages from them. Visitors get a
  * dismissible language offer instead (LanguageSuggestion).
  *
- * Admin: the lead inbox lives in app/admin and is served only on the
- * dashboard.* host (dashboard.agsora.tech), where "/" shows the overview. On the public
- * host /admin is not routed (404), except in development.
+ * Admin: the lead inbox lives in app/admin and is served only on the admin.* host
+ * (admin.agsora.tech), where "/" shows the overview. dashboard.* still works until nginx hands
+ * that name to the products (one customer login). On the public host /admin is not routed (404),
+ * except in development.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -26,7 +27,7 @@ export function proxy(request: NextRequest) {
     url.port = "";
     return NextResponse.redirect(url, 308);
   }
-  if (host.startsWith("dashboard.")) {
+  if (host.startsWith("admin.") || host.startsWith("dashboard.")) {
     const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
     if (isAdminPath) {
       const res = NextResponse.next();

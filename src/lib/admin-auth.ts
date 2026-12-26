@@ -13,7 +13,7 @@ import { sbSelect } from "@/lib/supabase";
  *   the owner. The cookie is a signed "<id>.<expiry>" token; every request
  *   re-reads the account, so deactivating a sales agent cuts access at once.
  * - developer: DEVELOPER_USERNAME + scrypt hash in DEVELOPER_PASSWORD_HASH + TOTP (DEVELOPER_TOTP_SECRET, required).
- *   Sees only the product menu (Agsora HRIS + POS); made with scripts/create-developer.mjs. Changing the
+ *   Sees only the product menu (Produk Agsora). The username may be an e-mail address; made with scripts/create-developer.mjs. Changing the
  *   hash signs the developer out.
  */
 export const ADMIN_COOKIE = "agsora_admin";

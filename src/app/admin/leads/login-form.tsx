@@ -1,14 +1,26 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { AdminBrand } from "../brand";
 import { login } from "./actions";
 
-/** Modelled on Sneat's "auth-login-basic". One form for the owner and for sales agents. */
+/**
+ * Modelled on Sneat's "auth-login-basic". One form for the owner, sales agents and the developer.
+ * The products login sends the developer here with "#email" (a fragment: it never reaches the server logs).
+ */
 export function LoginForm() {
   const [error, action, pending] = useActionState(login, null);
   const [show, setShow] = useState(false);
+  const [username, setUsername] = useState("");
+  useEffect(() => {
+    const from = window.location.hash.slice(1);
+    if (!/^[\w.@-]{3,80}$/.test(from)) return;
+    // Read after hydration: the server cannot see the fragment.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setUsername(from);
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
   return (
     <div className="sn-auth">
       <div className="sn-card sn-auth-card">
@@ -20,18 +32,20 @@ export function LoginForm() {
         <form action={action} style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
           <div>
             <label htmlFor="username" className="sn-label">
-              Username
+              Username atau email
             </label>
             <input
               id="username"
               className="sn-input"
               name="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               autoFocus
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
               autoComplete="username"
-              placeholder="owner atau username sales"
+              placeholder="owner, username sales, atau email developer"
             />
           </div>
           <div>

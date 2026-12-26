@@ -46,7 +46,7 @@ export default async function ProdukPage({ searchParams }: { searchParams: Promi
   }
 
   return (
-    <AdminShell active="produk" title="Agsora HRIS + POS" subtitle="Produk yang dijual Agsora: merchant, class, dan tagihan. Hanya developer yang melihat menu ini.">
+    <AdminShell active="produk" title="Produk Agsora" subtitle="Produk yang dijual Agsora: merchant, class, dan tagihan. Hanya developer yang melihat menu ini.">
       <nav style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginBottom: "1.25rem" }}>
         {TABS.map(([key, label]) => (
           <Link key={key} href={`/admin/produk?tab=${key}`} className={`sn-btn sn-btn-sm ${tab === key ? "sn-btn-primary" : ""}`}>
